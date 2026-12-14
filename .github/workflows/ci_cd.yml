@@ -11,6 +11,7 @@ env:
   MAIN_PYTHON_VERSION: '3.14'
   PACKAGE_NAME: 'ansys-conceptev-core'
   DOCUMENTATION_CNAME: 'conceptev.docs.pyansys.com'
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/ci-constraints.txt
 
 permissions: {}
 
@@ -38,6 +39,9 @@ jobs:
     name: "Check library vulnerabilities"
     runs-on: ubuntu-latest
     steps:
+      - name: Secure hosted Python toolcache permissions
+        run: sudo chmod go-w /opt /opt/hostedtoolcache
+
       - uses: ansys/actions/check-vulnerabilities@a5c8d0d92928e144130a3c64aa7200b9547785de # v11.1.3
         with:
           python-version: ${{ env.MAIN_PYTHON_VERSION }}
@@ -85,6 +89,25 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python-version: [ "3.10", "3.11", "3.12", "3.13", "3.14"]
     steps:
+      - name: Secure hosted Python toolcache permissions
+        if: runner.os == 'Linux'
+        run: sudo chmod go-w /opt /opt/hostedtoolcache
+
+      - name: Install pinned Syft on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "syft.zip"
+          Invoke-WebRequest "https://github.com/anchore/syft/releases/download/v1.51.1/syft_1.51.1_windows_amd64.zip" -OutFile $archive
+          $expected = "5e4bc3e6b6344b4625de0f7aa5351aaa72856d11d78462972de0a101ee2c1c8f"
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $expected) {
+            throw "Syft archive checksum mismatch"
+          }
+          $destination = Join-Path $HOME ".local\bin"
+          Expand-Archive $archive -DestinationPath $destination -Force
+          Add-Content $env:GITHUB_PATH $destination
+          & (Join-Path $destination "syft.exe") version
+
       - name: Build wheelhouse and perform smoke test
         uses: ansys/actions/build-wheelhouse@a5c8d0d92928e144130a3c64aa7200b9547785de # v11.1.3
         with:
@@ -103,6 +126,10 @@ jobs:
        python-version: ["3.10","3.11", "3.12", "3.13", "3.14"]
       fail-fast: false
     steps:
+      - name: Secure hosted Python toolcache permissions
+        if: runner.os == 'Linux'
+        run: sudo chmod go-w /opt /opt/hostedtoolcache
+
       - uses: ansys/actions/tests-pytest@a5c8d0d92928e144130a3c64aa7200b9547785de # v11.1.3
         env:
           POETRY_VIRTUALENVS_CREATE: ${{ vars.POETRY_VIRTUALENVS_CREATE }}
@@ -132,6 +159,9 @@ jobs:
     runs-on: ubuntu-latest
     needs : [tests]
     steps:
+      - name: Secure hosted Python toolcache permissions
+        run: sudo chmod go-w /opt /opt/hostedtoolcache
+
       - uses: ansys/actions/tests-pytest@a5c8d0d92928e144130a3c64aa7200b9547785de # v11.1.3
         env:
           PYCONCEPTEV_SETTINGS: "tests/integration/config.toml"
