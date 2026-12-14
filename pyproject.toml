@@ -33,6 +33,7 @@ packages = [
 
 [tool.poetry.dependencies]
 python = ">=3.10,<4.0"
+attrs = ">=22.2.0"
 python-dotenv = ">=1.2.0"
 httpx = ">=0.26.0"
 msal = ">=1.29.0"
