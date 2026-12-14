@@ -11,6 +11,7 @@ Known issues patched:
      — invalid in OpenAPI 3.1 path params; generator rejects the endpoint.
   3. OpenAPI 3.1 file-upload fields emitted as ``contentMediaType``
       — normalize to ``format: binary`` for current generator compatibility.
+  4. Solver and API wheel inputs share a title, which causes dropped endpoints.
 
 Usage:
     python scripts/patch_openapi.py --input schema/openapi_v2.json
@@ -133,6 +134,17 @@ def fix_oas31_binary_upload_markers(spec: dict) -> list[str]:
     return changes
 
 
+def fix_solver_wheel_title(spec: dict) -> list[str]:
+    """Distinguish the solver wheel model while preserving the API WheelInput."""
+    schemas = spec.get("components", {}).get("schemas", {})
+    solver_wheel = schemas.get("conceptev_solver__vehicle_overview__WheelInput", {})
+    api_wheel = schemas.get("src__v2__models__configurations__WheelInput", {})
+    if solver_wheel.get("title") == api_wheel.get("title") == "WheelInput":
+        solver_wheel["title"] = "SolverWheelInput"
+        return ["Renamed solver WheelInput title to SolverWheelInput"]
+    return []
+
+
 def prune_unused_schemas(spec: dict) -> list[str]:
     """Remove schemas not reachable from any path.  Returns removed schema names."""
     components = spec.get("components", {})
@@ -185,6 +197,9 @@ def patch(spec: dict, *, prune_schemas: bool = False) -> tuple[dict, list[str]]:
     all_changes.extend(changes)
 
     changes = fix_oas31_binary_upload_markers(patched)
+    all_changes.extend(changes)
+
+    changes = fix_solver_wheel_title(patched)
     all_changes.extend(changes)
 
     if prune_schemas:

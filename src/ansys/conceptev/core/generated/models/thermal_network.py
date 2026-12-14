@@ -56,9 +56,11 @@ class ThermalNetwork:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.thermal_network_flow_rate_dict import ThermalNetworkFlowRateDict
-        from ..models.thermal_network_network_dict import ThermalNetworkNetworkDict
-        from ..models.thermal_network_speed_dict import ThermalNetworkSpeedDict
+        from ..models.thermal_network_flow_rate_dict import (  # noqa: PLC0415
+            ThermalNetworkFlowRateDict,
+        )
+        from ..models.thermal_network_network_dict import ThermalNetworkNetworkDict  # noqa: PLC0415
+        from ..models.thermal_network_speed_dict import ThermalNetworkSpeedDict  # noqa: PLC0415
 
         d = dict(src_dict)
         network_dict = ThermalNetworkNetworkDict.from_dict(d.pop("network_dict"))

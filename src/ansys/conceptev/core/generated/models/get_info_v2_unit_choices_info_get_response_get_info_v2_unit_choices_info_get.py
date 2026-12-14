@@ -11,6 +11,7 @@ T = TypeVar("T", bound="GetInfoV2UnitChoicesInfoGetResponseGetInfoV2UnitChoicesI
 
 @_attrs_define
 class GetInfoV2UnitChoicesInfoGetResponseGetInfoV2UnitChoicesInfoGet:
+
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

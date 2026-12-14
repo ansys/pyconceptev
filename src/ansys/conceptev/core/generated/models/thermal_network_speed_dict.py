@@ -11,6 +11,7 @@ T = TypeVar("T", bound="ThermalNetworkSpeedDict")
 
 @_attrs_define
 class ThermalNetworkSpeedDict:
+
     additional_properties: dict[str, float] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

@@ -17,6 +17,7 @@ T = TypeVar("T", bound="ThermalNetworkNetworkDict")
 
 @_attrs_define
 class ThermalNetworkNetworkDict:
+
     additional_properties: dict[str, ThermalNetworkNetworkDictAdditionalProperty] = _attrs_field(
         init=False, factory=dict
     )
@@ -31,7 +32,7 @@ class ThermalNetworkNetworkDict:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.thermal_network_network_dict_additional_property import (
+        from ..models.thermal_network_network_dict_additional_property import (  # noqa: PLC0415
             ThermalNetworkNetworkDictAdditionalProperty,
         )
 

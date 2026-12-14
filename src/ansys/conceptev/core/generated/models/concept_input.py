@@ -40,6 +40,9 @@ class ConceptInput:
     """Concept input — uses input variants of each part group."""
 
     name: str | Unset = "Study"
+    """ Filesystem backend: only used to pick the initial .cev filename on creation. On update, this must match the
+    concept's current file name (409 if not) -- rename via POST /concept/{id}/save instead. MongoDB backend: stored
+    and updated as given. """
     user_id: None | str | Unset = UNSET
     project_id: None | str | Unset = UNSET
     design_id: None | str | Unset = UNSET
@@ -72,21 +75,25 @@ class ConceptInput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.aero_input import AeroInput
-        from ..models.battery_fixed_voltages_input import BatteryFixedVoltagesInput
-        from ..models.battery_lookup_table_input import BatteryLookupTableInput
-        from ..models.deceleration_limit_input import DecelerationLimitInput
-        from ..models.drive_cycle_requirement_input import DriveCycleRequirementInput
-        from ..models.dynamic_requirement_input import DynamicRequirementInput
-        from ..models.inverter_analytical_input import InverterAnalyticalInput
-        from ..models.inverter_loss_map_input import InverterLossMapInput
-        from ..models.mass_input import MassInput
-        from ..models.motor_lab_input import MotorLabInput
-        from ..models.motor_loss_map_input import MotorLossMapInput
-        from ..models.motor_torque_curves_input import MotorTorqueCurvesInput
-        from ..models.transmission_loss_coefficients_input import TransmissionLossCoefficientsInput
-        from ..models.transmission_loss_map_input import TransmissionLossMapInput
-        from ..models.wheel_input import WheelInput
+        from ..models.aero_input import AeroInput  # noqa: PLC0415
+        from ..models.battery_fixed_voltages_input import BatteryFixedVoltagesInput  # noqa: PLC0415
+        from ..models.battery_lookup_table_input import BatteryLookupTableInput  # noqa: PLC0415
+        from ..models.deceleration_limit_input import DecelerationLimitInput  # noqa: PLC0415
+        from ..models.drive_cycle_requirement_input import (  # noqa: PLC0415
+            DriveCycleRequirementInput,
+        )
+        from ..models.dynamic_requirement_input import DynamicRequirementInput  # noqa: PLC0415
+        from ..models.inverter_analytical_input import InverterAnalyticalInput  # noqa: PLC0415
+        from ..models.inverter_loss_map_input import InverterLossMapInput  # noqa: PLC0415
+        from ..models.mass_input import MassInput  # noqa: PLC0415
+        from ..models.motor_lab_input import MotorLabInput  # noqa: PLC0415
+        from ..models.motor_loss_map_input import MotorLossMapInput  # noqa: PLC0415
+        from ..models.motor_torque_curves_input import MotorTorqueCurvesInput  # noqa: PLC0415
+        from ..models.transmission_loss_coefficients_input import (  # noqa: PLC0415
+            TransmissionLossCoefficientsInput,
+        )
+        from ..models.transmission_loss_map_input import TransmissionLossMapInput  # noqa: PLC0415
+        from ..models.wheel_input import WheelInput  # noqa: PLC0415
 
         name = self.name
 
@@ -225,27 +232,31 @@ class ConceptInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.aero_input import AeroInput
-        from ..models.ancillary_load_input import AncillaryLoadInput
-        from ..models.architecture_input import ArchitectureInput
-        from ..models.battery_fixed_voltages_input import BatteryFixedVoltagesInput
-        from ..models.battery_lookup_table_input import BatteryLookupTableInput
-        from ..models.deceleration_limit_input import DecelerationLimitInput
-        from ..models.disconnect_clutch_input import DisconnectClutchInput
-        from ..models.drive_cycle_input import DriveCycleInput
-        from ..models.drive_cycle_requirement_input import DriveCycleRequirementInput
-        from ..models.dynamic_requirement_input import DynamicRequirementInput
-        from ..models.file_item_output import FileItemOutput
-        from ..models.inverter_analytical_input import InverterAnalyticalInput
-        from ..models.inverter_loss_map_input import InverterLossMapInput
-        from ..models.mass_input import MassInput
-        from ..models.motor_lab_input import MotorLabInput
-        from ..models.motor_loss_map_input import MotorLossMapInput
-        from ..models.motor_torque_curves_input import MotorTorqueCurvesInput
-        from ..models.static_requirement_input import StaticRequirementInput
-        from ..models.transmission_loss_coefficients_input import TransmissionLossCoefficientsInput
-        from ..models.transmission_loss_map_input import TransmissionLossMapInput
-        from ..models.wheel_input import WheelInput
+        from ..models.aero_input import AeroInput  # noqa: PLC0415
+        from ..models.ancillary_load_input import AncillaryLoadInput  # noqa: PLC0415
+        from ..models.architecture_input import ArchitectureInput  # noqa: PLC0415
+        from ..models.battery_fixed_voltages_input import BatteryFixedVoltagesInput  # noqa: PLC0415
+        from ..models.battery_lookup_table_input import BatteryLookupTableInput  # noqa: PLC0415
+        from ..models.deceleration_limit_input import DecelerationLimitInput  # noqa: PLC0415
+        from ..models.disconnect_clutch_input import DisconnectClutchInput  # noqa: PLC0415
+        from ..models.drive_cycle_input import DriveCycleInput  # noqa: PLC0415
+        from ..models.drive_cycle_requirement_input import (  # noqa: PLC0415
+            DriveCycleRequirementInput,
+        )
+        from ..models.dynamic_requirement_input import DynamicRequirementInput  # noqa: PLC0415
+        from ..models.file_item_output import FileItemOutput  # noqa: PLC0415
+        from ..models.inverter_analytical_input import InverterAnalyticalInput  # noqa: PLC0415
+        from ..models.inverter_loss_map_input import InverterLossMapInput  # noqa: PLC0415
+        from ..models.mass_input import MassInput  # noqa: PLC0415
+        from ..models.motor_lab_input import MotorLabInput  # noqa: PLC0415
+        from ..models.motor_loss_map_input import MotorLossMapInput  # noqa: PLC0415
+        from ..models.motor_torque_curves_input import MotorTorqueCurvesInput  # noqa: PLC0415
+        from ..models.static_requirement_input import StaticRequirementInput  # noqa: PLC0415
+        from ..models.transmission_loss_coefficients_input import (  # noqa: PLC0415
+            TransmissionLossCoefficientsInput,
+        )
+        from ..models.transmission_loss_map_input import TransmissionLossMapInput  # noqa: PLC0415
+        from ..models.wheel_input import WheelInput  # noqa: PLC0415
 
         d = dict(src_dict)
         name = d.pop("name", UNSET)

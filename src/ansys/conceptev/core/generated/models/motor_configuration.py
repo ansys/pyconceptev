@@ -54,7 +54,7 @@ class MotorConfiguration:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.motor_state import MotorState
+        from ..models.motor_state import MotorState  # noqa: PLC0415
 
         d = dict(src_dict)
         component_config_type = cast(

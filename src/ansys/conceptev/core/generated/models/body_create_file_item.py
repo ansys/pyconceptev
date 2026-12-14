@@ -15,6 +15,7 @@ T = TypeVar("T", bound="BodyCreateFileItem")
 
 @_attrs_define
 class BodyCreateFileItem:
+
     file: File
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

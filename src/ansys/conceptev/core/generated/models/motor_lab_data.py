@@ -46,7 +46,7 @@ class MotorLabData:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.motor_lab_data_lab_file_dict import MotorLabDataLabFileDict
+        from ..models.motor_lab_data_lab_file_dict import MotorLabDataLabFileDict  # noqa: PLC0415
 
         d = dict(src_dict)
         lab_file_dict = MotorLabDataLabFileDict.from_dict(d.pop("lab_file_dict"))

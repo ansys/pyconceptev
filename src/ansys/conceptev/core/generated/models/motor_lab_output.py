@@ -47,8 +47,8 @@ class MotorLabOutput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.motor_lab_data import MotorLabData
-        from ..models.thermal_model_solver import ThermalModelSolver
+        from ..models.motor_lab_data import MotorLabData  # noqa: PLC0415
+        from ..models.thermal_model_solver import ThermalModelSolver  # noqa: PLC0415
 
         id = self.id
 
@@ -140,11 +140,11 @@ class MotorLabOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.motor_lab_data import MotorLabData
-        from ..models.motor_state import MotorState
-        from ..models.motor_thermal_limits import MotorThermalLimits
-        from ..models.thermal_model_details import ThermalModelDetails
-        from ..models.thermal_model_solver import ThermalModelSolver
+        from ..models.motor_lab_data import MotorLabData  # noqa: PLC0415
+        from ..models.motor_state import MotorState  # noqa: PLC0415
+        from ..models.motor_thermal_limits import MotorThermalLimits  # noqa: PLC0415
+        from ..models.thermal_model_details import ThermalModelDetails  # noqa: PLC0415
+        from ..models.thermal_model_solver import ThermalModelSolver  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

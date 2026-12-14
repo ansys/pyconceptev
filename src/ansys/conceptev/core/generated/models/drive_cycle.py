@@ -50,7 +50,7 @@ class DriveCycle:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.transient_calculation_point import TransientCalculationPoint
+        from ..models.transient_calculation_point import TransientCalculationPoint  # noqa: PLC0415
 
         d = dict(src_dict)
         item_type = cast(Literal["drive_cycle"] | Unset, d.pop("item_type", UNSET))

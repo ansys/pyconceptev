@@ -46,6 +46,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     if response.status_code == 422:
         response_422 = HTTPValidationError.from_dict(response.json())
 
@@ -77,6 +81,9 @@ def sync_detailed(
     """Update Concept
 
      Update an existing concept in the database.
+
+    Filesystem backend: `name` must match the concept's current file name;
+    rename via `POST /concept/{id}/save` instead.
 
     Args:
         id (str):
@@ -112,6 +119,9 @@ def sync(
 
      Update an existing concept in the database.
 
+    Filesystem backend: `name` must match the concept's current file name;
+    rename via `POST /concept/{id}/save` instead.
+
     Args:
         id (str):
         body (ConceptInput): Concept input — uses input variants of each part group.
@@ -140,6 +150,9 @@ async def asyncio_detailed(
     """Update Concept
 
      Update an existing concept in the database.
+
+    Filesystem backend: `name` must match the concept's current file name;
+    rename via `POST /concept/{id}/save` instead.
 
     Args:
         id (str):
@@ -172,6 +185,9 @@ async def asyncio(
     """Update Concept
 
      Update an existing concept in the database.
+
+    Filesystem backend: `name` must match the concept's current file name;
+    rename via `POST /concept/{id}/save` instead.
 
     Args:
         id (str):

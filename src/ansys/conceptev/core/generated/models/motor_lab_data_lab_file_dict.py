@@ -11,6 +11,7 @@ T = TypeVar("T", bound="MotorLabDataLabFileDict")
 
 @_attrs_define
 class MotorLabDataLabFileDict:
+
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

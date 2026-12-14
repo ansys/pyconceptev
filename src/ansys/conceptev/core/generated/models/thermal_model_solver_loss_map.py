@@ -17,6 +17,7 @@ T = TypeVar("T", bound="ThermalModelSolverLossMap")
 
 @_attrs_define
 class ThermalModelSolverLossMap:
+
     additional_properties: dict[str, ThermalModelSolverLossMapAdditionalProperty] = _attrs_field(
         init=False, factory=dict
     )
@@ -31,7 +32,7 @@ class ThermalModelSolverLossMap:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.thermal_model_solver_loss_map_additional_property import (
+        from ..models.thermal_model_solver_loss_map_additional_property import (  # noqa: PLC0415
             ThermalModelSolverLossMapAdditionalProperty,
         )
 

@@ -15,6 +15,7 @@ T = TypeVar("T", bound="BodyUpdateFileItem")
 
 @_attrs_define
 class BodyUpdateFileItem:
+
     file: File | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -41,6 +42,7 @@ class BodyUpdateFileItem:
 
         if not isinstance(self.file, Unset):
             if isinstance(self.file, File):
+
                 files.append(("file", self.file.to_tuple()))
             else:
                 files.append(("file", (None, str(self.file).encode(), "text/plain")))

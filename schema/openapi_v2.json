@@ -3,7 +3,7 @@
   "info": {
     "title": "ConceptEV-API",
     "summary": "API Endpoint documentation for ConceptEV",
-    "version": "0.2.207"
+    "version": "0.2.231"
   },
   "paths": {
     "/v2/concept/{concept_id}/job/availability": {
@@ -385,10 +385,9 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "type": "object",
-                    "additionalProperties": true
+                    "$ref": "#/components/schemas/RequirementsSolved"
                   },
-                  "title": "Response Get Job File Converted"
+                  "title": "Response 200 Get Job File Converted"
                 }
               }
             }
@@ -779,7 +778,7 @@
           "concept-v2"
         ],
         "summary": "Update Concept",
-        "description": "Update an existing concept in the database.",
+        "description": "Update an existing concept in the database.\n\nFilesystem backend: `name` must match the concept's current file name;\nrename via `POST /concept/{id}/save` instead.",
         "operationId": "update_concept",
         "parameters": [
           {
@@ -815,6 +814,9 @@
           },
           "404": {
             "description": "Concept not found"
+          },
+          "409": {
+            "description": "Filesystem backend: `name` does not match the concept's file name"
           },
           "422": {
             "description": "Validation Error",
@@ -1527,7 +1529,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "anyOf": [
+                "oneOf": [
                   {
                     "oneOf": [
                       {
@@ -1586,7 +1588,7 @@
                         "$ref": "#/components/schemas/MassInput"
                       },
                       {
-                        "$ref": "#/components/schemas/WheelInput"
+                        "$ref": "#/components/schemas/src__v2__models__configurations__WheelInput"
                       },
                       {
                         "$ref": "#/components/schemas/DecelerationLimitInput"
@@ -1600,7 +1602,7 @@
                       "mapping": {
                         "aero": "#/components/schemas/AeroInput",
                         "mass": "#/components/schemas/MassInput",
-                        "wheel": "#/components/schemas/WheelInput",
+                        "wheel": "#/components/schemas/src__v2__models__configurations__WheelInput",
                         "deceleration_limit": "#/components/schemas/DecelerationLimitInput",
                         "ancillary_load": "#/components/schemas/AncillaryLoadInput"
                       }
@@ -1634,6 +1636,13 @@
                     "$ref": "#/components/schemas/DriveCycleInput"
                   }
                 ],
+                "discriminator": {
+                  "propertyName": "part_type",
+                  "mapping": {
+                    "architecture": "#/components/schemas/ArchitectureInput",
+                    "drive_cycle": "#/components/schemas/DriveCycleInput"
+                  }
+                },
                 "title": "Part"
               }
             }
@@ -1858,7 +1867,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "anyOf": [
+                "oneOf": [
                   {
                     "oneOf": [
                       {
@@ -1917,7 +1926,7 @@
                         "$ref": "#/components/schemas/MassInput"
                       },
                       {
-                        "$ref": "#/components/schemas/WheelInput"
+                        "$ref": "#/components/schemas/src__v2__models__configurations__WheelInput"
                       },
                       {
                         "$ref": "#/components/schemas/DecelerationLimitInput"
@@ -1931,7 +1940,7 @@
                       "mapping": {
                         "aero": "#/components/schemas/AeroInput",
                         "mass": "#/components/schemas/MassInput",
-                        "wheel": "#/components/schemas/WheelInput",
+                        "wheel": "#/components/schemas/src__v2__models__configurations__WheelInput",
                         "deceleration_limit": "#/components/schemas/DecelerationLimitInput",
                         "ancillary_load": "#/components/schemas/AncillaryLoadInput"
                       }
@@ -1965,6 +1974,13 @@
                     "$ref": "#/components/schemas/DriveCycleInput"
                   }
                 ],
+                "discriminator": {
+                  "propertyName": "part_type",
+                  "mapping": {
+                    "architecture": "#/components/schemas/ArchitectureInput",
+                    "drive_cycle": "#/components/schemas/DriveCycleInput"
+                  }
+                },
                 "title": "Part"
               }
             }
@@ -2491,6 +2507,206 @@
         }
       }
     },
+    "/v2/jobs/errors/": {
+      "get": {
+        "tags": [
+          "job-errors"
+        ],
+        "summary": "List Failed Jobs",
+        "description": "List all failed jobs with error logs.\n\nReturns jobs sorted by creation time (newest first).",
+        "operationId": "list_failed_jobs",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/JobErrorListItem"
+                  },
+                  "type": "array",
+                  "title": "Response List Failed Jobs"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Job error not found"
+          }
+        }
+      }
+    },
+    "/v2/jobs/errors/{job_id}": {
+      "get": {
+        "tags": [
+          "job-errors"
+        ],
+        "summary": "Get Job Error",
+        "description": "Get error details: size of error log, size of input file, timestamps.",
+        "operationId": "get_job_error",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobErrorDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Job error not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "job-errors"
+        ],
+        "summary": "Delete Job Error",
+        "description": "Delete both error log and input file for a specific job.",
+        "operationId": "delete_job_error",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "description": "Job error not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/jobs/errors/{job_id}/log": {
+      "get": {
+        "tags": [
+          "job-errors"
+        ],
+        "summary": "Download Job Error Log",
+        "description": "Download error log (text). Contains all logs from DEBUG level and above.",
+        "operationId": "download_job_error_log",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Job error not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/jobs/errors/{job_id}/input": {
+      "get": {
+        "tags": [
+          "job-errors"
+        ],
+        "summary": "Download Job Input",
+        "description": "Download job input (JSON). Serialized RequirementsJob for exact reproduction.",
+        "operationId": "download_job_input",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "404": {
+            "description": "Job error not found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/version": {
       "get": {
         "tags": [
@@ -2948,6 +3164,40 @@
         "title": "AeroOutput",
         "description": "Aero Output."
       },
+      "AncillaryLoad": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "config",
+            "title": "Item Type",
+            "default": "config"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Default Ancillary Load"
+          },
+          "load_stationary": {
+            "type": "number",
+            "title": "Load Stationary",
+            "default": 1000
+          },
+          "load_moving": {
+            "type": "number",
+            "title": "Load Moving",
+            "default": 1000
+          },
+          "config_type": {
+            "type": "string",
+            "const": "ancillary_load",
+            "title": "Config Type",
+            "default": "ancillary_load"
+          }
+        },
+        "type": "object",
+        "title": "AncillaryLoad",
+        "description": "Ancillary Load Configuration."
+      },
       "AncillaryLoadInput": {
         "properties": {
           "item_type": {
@@ -3241,6 +3491,33 @@
         ],
         "title": "ArchitectureInput",
         "description": "Architecture Input."
+      },
+      "ArchitectureOutline": {
+        "properties": {
+          "number_of_front_motors": {
+            "type": "integer",
+            "title": "Number Of Front Motors",
+            "default": 0
+          },
+          "number_of_front_wheels": {
+            "type": "integer",
+            "title": "Number Of Front Wheels",
+            "default": 0
+          },
+          "number_of_rear_motors": {
+            "type": "integer",
+            "title": "Number Of Rear Motors",
+            "default": 0
+          },
+          "number_of_rear_wheels": {
+            "type": "integer",
+            "title": "Number Of Rear Wheels",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "title": "ArchitectureOutline",
+        "description": "Outline of an architecture returned in solved requirements."
       },
       "ArchitectureOutput": {
         "properties": {
@@ -3991,6 +4268,53 @@
         "type": "object",
         "title": "Body_update_file_item"
       },
+      "CapabilityCurve": {
+        "properties": {
+          "speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Speeds"
+          },
+          "torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Torques"
+          },
+          "powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Powers"
+          },
+          "accelerations": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Accelerations",
+            "default": []
+          },
+          "errors": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Errors",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "speeds",
+          "torques",
+          "powers"
+        ],
+        "title": "CapabilityCurve",
+        "description": "Data to plot a capability curve."
+      },
       "ComponentAxle": {
         "type": "string",
         "enum": [
@@ -4104,6 +4428,16 @@
         "title": "ComponentLossMapArgs",
         "description": "Args for create component loss maps.\n\nAllows unit transforming."
       },
+      "ComponentSide": {
+        "type": "string",
+        "enum": [
+          "Left",
+          "Right",
+          "None"
+        ],
+        "title": "ComponentSide",
+        "description": "Component side."
+      },
       "ConceptIdResponse": {
         "properties": {
           "id": {
@@ -4123,6 +4457,7 @@
           "name": {
             "type": "string",
             "title": "Name",
+            "description": "Filesystem backend: only used to pick the initial .cev filename on creation. On update, this must match the concept's current file name (409 if not) -- rename via POST /concept/{id}/save instead. MongoDB backend: stored and updated as given.",
             "default": "Study"
           },
           "user_id": {
@@ -4241,7 +4576,7 @@
                   "$ref": "#/components/schemas/MassInput"
                 },
                 {
-                  "$ref": "#/components/schemas/WheelInput"
+                  "$ref": "#/components/schemas/src__v2__models__configurations__WheelInput"
                 },
                 {
                   "$ref": "#/components/schemas/DecelerationLimitInput"
@@ -4257,7 +4592,7 @@
                   "ancillary_load": "#/components/schemas/AncillaryLoadInput",
                   "deceleration_limit": "#/components/schemas/DecelerationLimitInput",
                   "mass": "#/components/schemas/MassInput",
-                  "wheel": "#/components/schemas/WheelInput"
+                  "wheel": "#/components/schemas/src__v2__models__configurations__WheelInput"
                 }
               }
             },
@@ -4390,6 +4725,11 @@
             "type": "number",
             "title": "Time Taken",
             "default": 0.0
+          },
+          "created_on": {
+            "type": "number",
+            "title": "Created On",
+            "default": 0.0
           }
         },
         "type": "object",
@@ -4405,6 +4745,7 @@
           "name": {
             "type": "string",
             "title": "Name",
+            "description": "Filesystem backend: only used to pick the initial .cev filename on creation. On update, this must match the concept's current file name (409 if not) -- rename via POST /concept/{id}/save instead. MongoDB backend: stored and updated as given.",
             "default": "Study"
           },
           "user_id": {
@@ -4636,6 +4977,35 @@
         ],
         "title": "CurrentUnit",
         "description": "Current Unit."
+      },
+      "DecelerationLimit": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "config",
+            "title": "Item Type",
+            "default": "config"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Default Deceleration Limit"
+          },
+          "limit": {
+            "type": "number",
+            "title": "Limit",
+            "default": -3.92
+          },
+          "config_type": {
+            "type": "string",
+            "const": "deceleration_limit",
+            "title": "Config Type",
+            "default": "deceleration_limit"
+          }
+        },
+        "type": "object",
+        "title": "DecelerationLimit",
+        "description": "Deceleration Limit Configuration."
       },
       "DecelerationLimitInput": {
         "properties": {
@@ -4946,6 +5316,152 @@
         ],
         "title": "DriveCycleOutput",
         "description": "Drive Cycle Output.\n\nThe raw time-series data (``points``) is stored in a separate file\nreferenced by ``drive_cycle_data_id``, mirroring the pattern used by\n:class:`~src.v2.models.components.MotorLabOutput`.  The ``points`` field\nis excluded from the concept record so that large point arrays do not bloat\nthe concept JSON.\n\n``number_of_points``, ``total_time``, and ``total_distance`` are stored\nfields populated at part creation/update time (via ``part_get_additional_data``)\nso that callers can read them without fetching the full points file.\nThe :class:`_DriveCycleSummaryMixin` ensures these stored field values are\nreturned correctly despite the same-named ``@property`` methods on the parent\n:class:`~conceptev_solver.drive_cycle.DriveCycle`."
+      },
+      "DriveCycleRequirement": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "requirement",
+            "title": "Item Type",
+            "default": "requirement"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Requirement"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "mass": {
+            "$ref": "#/components/schemas/Mass",
+            "default": {
+              "item_type": "config",
+              "name": "Default Mass Config",
+              "mass": 2000.0,
+              "add_components_mass": false,
+              "config_type": "mass"
+            }
+          },
+          "aero": {
+            "$ref": "#/components/schemas/Aero",
+            "default": {
+              "item_type": "config",
+              "name": "Default Aero Config",
+              "drag_coefficient": 0.4,
+              "cross_sectional_area": 2.0,
+              "config_type": "aero"
+            }
+          },
+          "wheel": {
+            "$ref": "#/components/schemas/conceptev_solver__vehicle_overview__WheelInput",
+            "default": {
+              "item_type": "config",
+              "name": "Wheel",
+              "mass": 0.0,
+              "cost": 0.0,
+              "rolling_radius": 0.3,
+              "rolling_resistance_coefficient": 0.02,
+              "traction_coefficient": 0.9,
+              "config_type": "wheel"
+            }
+          },
+          "deceleration_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecelerationLimit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state_of_charge": {
+            "type": "number",
+            "title": "State Of Charge",
+            "default": 1
+          },
+          "component_configurations": {
+            "$ref": "#/components/schemas/ComponentConfigurationSet",
+            "default": {
+              "configurations": []
+            }
+          },
+          "ambient_temperature": {
+            "type": "number",
+            "title": "Ambient Temperature",
+            "default": 293.15
+          },
+          "ancillary_load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AncillaryLoad"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thermal_analysis": {
+            "type": "boolean",
+            "title": "Thermal Analysis",
+            "default": false
+          },
+          "shift_delta": {
+            "type": "number",
+            "title": "Shift Delta",
+            "default": 0
+          },
+          "stop_at_temperature_limit": {
+            "type": "boolean",
+            "title": "Stop At Temperature Limit",
+            "default": true
+          },
+          "requirement_input_type": {
+            "type": "string",
+            "const": "drive_cycle",
+            "title": "Requirement Input Type",
+            "default": "drive_cycle"
+          },
+          "requirement_type": {
+            "type": "string",
+            "const": "drive_cycle",
+            "title": "Requirement Type",
+            "default": "drive_cycle"
+          },
+          "solver_id": {
+            "type": "integer",
+            "title": "Solver Id",
+            "default": -1
+          },
+          "drive_cycle": {
+            "$ref": "#/components/schemas/DriveCycle"
+          },
+          "range": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Range"
+          },
+          "full_range_calculation": {
+            "type": "boolean",
+            "title": "Full Range Calculation",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "drive_cycle"
+        ],
+        "title": "DriveCycleRequirement",
+        "description": "Drive Cycle Requirement Populated From Database."
       },
       "DriveCycleRequirementInput": {
         "properties": {
@@ -5272,6 +5788,416 @@
         "title": "DriveCycleRequirementOutput",
         "description": "Drive Cycle Requirement Output."
       },
+      "DriveCycleSolved": {
+        "properties": {
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "outcome_message": {
+            "type": "string",
+            "title": "Outcome Message",
+            "default": ""
+          },
+          "solved_components": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SolvedBattery"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedInverter"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedMotor"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedTransmission"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedDisconnectClutch"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedWheel"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedRoad"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "solved_component_type",
+                "mapping": {
+                  "battery": "#/components/schemas/SolvedBattery",
+                  "clutch": "#/components/schemas/SolvedDisconnectClutch",
+                  "inverter": "#/components/schemas/SolvedInverter",
+                  "motor": "#/components/schemas/SolvedMotor",
+                  "road": "#/components/schemas/SolvedRoad",
+                  "transmission": "#/components/schemas/SolvedTransmission",
+                  "wheel": "#/components/schemas/SolvedWheel"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Solved Components"
+          },
+          "architecture_outline": {
+            "$ref": "#/components/schemas/ArchitectureOutline",
+            "default": {
+              "number_of_front_motors": 0,
+              "number_of_front_wheels": 0,
+              "number_of_rear_motors": 0,
+              "number_of_rear_wheels": 0
+            }
+          },
+          "energy_axle_split": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/ComponentAxle"
+            },
+            "type": "object",
+            "title": "Energy Axle Split",
+            "default": {}
+          },
+          "components_mass": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Mass"
+          },
+          "components_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Cost"
+          },
+          "battery_charge": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Battery Charge"
+          },
+          "time": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Time"
+          },
+          "distance": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Distance"
+          },
+          "vehicle_range": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Range"
+          },
+          "efficiency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Efficiency"
+          },
+          "total_values": {
+            "$ref": "#/components/schemas/TransientTotalValues"
+          },
+          "requirement_solved_type": {
+            "type": "string",
+            "const": "drive_cycle",
+            "title": "Requirement Solved Type",
+            "default": "drive_cycle"
+          },
+          "drive_cycle_requirement": {
+            "$ref": "#/components/schemas/DriveCycleRequirement"
+          },
+          "torques_achieved": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Torques Achieved"
+          },
+          "torques_drive_cycle": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Torques Drive Cycle"
+          },
+          "points_achieved_ratio": {
+            "type": "number",
+            "title": "Points Achieved Ratio",
+            "default": 1.0
+          },
+          "points_not_achieved": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Points Not Achieved",
+            "default": []
+          },
+          "warnings": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Warnings",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "feasible",
+          "solved_components",
+          "time",
+          "distance",
+          "drive_cycle_requirement",
+          "torques_achieved",
+          "torques_drive_cycle"
+        ],
+        "title": "DriveCycleSolved",
+        "description": "Solution to Drive Cycle given to APP."
+      },
+      "DynamicRequirement": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "requirement",
+            "title": "Item Type",
+            "default": "requirement"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "D1"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "mass": {
+            "$ref": "#/components/schemas/Mass",
+            "default": {
+              "item_type": "config",
+              "name": "Default Mass Config",
+              "mass": 2000.0,
+              "add_components_mass": false,
+              "config_type": "mass"
+            }
+          },
+          "aero": {
+            "$ref": "#/components/schemas/Aero",
+            "default": {
+              "item_type": "config",
+              "name": "Default Aero Config",
+              "drag_coefficient": 0.4,
+              "cross_sectional_area": 2.0,
+              "config_type": "aero"
+            }
+          },
+          "wheel": {
+            "$ref": "#/components/schemas/conceptev_solver__vehicle_overview__WheelInput",
+            "default": {
+              "item_type": "config",
+              "name": "Wheel",
+              "mass": 0.0,
+              "cost": 0.0,
+              "rolling_radius": 0.3,
+              "rolling_resistance_coefficient": 0.02,
+              "traction_coefficient": 0.9,
+              "config_type": "wheel"
+            }
+          },
+          "deceleration_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecelerationLimit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state_of_charge": {
+            "type": "number",
+            "title": "State Of Charge",
+            "default": 1
+          },
+          "component_configurations": {
+            "$ref": "#/components/schemas/ComponentConfigurationSet",
+            "default": {
+              "configurations": []
+            }
+          },
+          "ambient_temperature": {
+            "type": "number",
+            "title": "Ambient Temperature",
+            "default": 293.15
+          },
+          "ancillary_load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AncillaryLoad"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "thermal_analysis": {
+            "type": "boolean",
+            "title": "Thermal Analysis",
+            "default": false
+          },
+          "shift_delta": {
+            "type": "number",
+            "title": "Shift Delta",
+            "default": 0
+          },
+          "stop_at_temperature_limit": {
+            "type": "boolean",
+            "title": "Stop At Temperature Limit",
+            "default": true
+          },
+          "from_speed": {
+            "type": "number",
+            "title": "From Speed",
+            "default": 0
+          },
+          "to_speed": {
+            "type": "number",
+            "title": "To Speed",
+            "default": 1
+          },
+          "time_step": {
+            "type": "number",
+            "title": "Time Step",
+            "default": 0.1
+          },
+          "no_of_points": {
+            "type": "integer",
+            "title": "No Of Points",
+            "default": 6
+          },
+          "base_speed_ratio": {
+            "type": "number",
+            "title": "Base Speed Ratio",
+            "default": 0.5
+          },
+          "required_time": {
+            "type": "number",
+            "title": "Required Time",
+            "default": 10000000000.0
+          },
+          "required_distance": {
+            "type": "number",
+            "title": "Required Distance",
+            "default": 10000000000.0
+          },
+          "altitude": {
+            "type": "number",
+            "title": "Altitude",
+            "default": 0
+          },
+          "headwind": {
+            "type": "number",
+            "title": "Headwind",
+            "default": 0
+          },
+          "gradient": {
+            "type": "number",
+            "title": "Gradient",
+            "default": 0
+          },
+          "max_capability": {
+            "type": "boolean",
+            "title": "Max Capability",
+            "default": true
+          },
+          "front_axle_split": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Front Axle Split"
+          },
+          "steady_state_capability_curve": {
+            "type": "boolean",
+            "title": "Steady State Capability Curve",
+            "default": false
+          },
+          "base_speed": {
+            "type": "number",
+            "title": "Base Speed"
+          },
+          "end_time": {
+            "type": "number",
+            "title": "End Time"
+          },
+          "end_distance": {
+            "type": "number",
+            "title": "End Distance"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/TransientCalculationPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "voltage_oc": {
+            "type": "number",
+            "title": "Voltage Oc"
+          },
+          "requirement_type": {
+            "type": "string",
+            "const": "dynamic",
+            "title": "Requirement Type",
+            "default": "dynamic"
+          }
+        },
+        "type": "object",
+        "required": [
+          "base_speed",
+          "end_time",
+          "end_distance",
+          "points",
+          "voltage_oc"
+        ],
+        "title": "DynamicRequirement",
+        "description": "Dynamic Requirements."
+      },
       "DynamicRequirementInput": {
         "properties": {
           "part_type": {
@@ -5434,7 +6360,7 @@
           "max_capability": {
             "type": "boolean",
             "title": "Max Capability",
-            "default": false
+            "default": true
           },
           "front_axle_split": {
             "anyOf": [
@@ -5634,7 +6560,7 @@
           "max_capability": {
             "type": "boolean",
             "title": "Max Capability",
-            "default": false
+            "default": true
           },
           "front_axle_split": {
             "anyOf": [
@@ -5668,6 +6594,212 @@
         ],
         "title": "DynamicRequirementOutput",
         "description": "Dynamic Requirement Output."
+      },
+      "DynamicRequirementSolved": {
+        "properties": {
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "outcome_message": {
+            "type": "string",
+            "title": "Outcome Message",
+            "default": ""
+          },
+          "solved_components": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SolvedBattery"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedInverter"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedMotor"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedTransmission"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedDisconnectClutch"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedWheel"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedRoad"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "solved_component_type",
+                "mapping": {
+                  "battery": "#/components/schemas/SolvedBattery",
+                  "clutch": "#/components/schemas/SolvedDisconnectClutch",
+                  "inverter": "#/components/schemas/SolvedInverter",
+                  "motor": "#/components/schemas/SolvedMotor",
+                  "road": "#/components/schemas/SolvedRoad",
+                  "transmission": "#/components/schemas/SolvedTransmission",
+                  "wheel": "#/components/schemas/SolvedWheel"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Solved Components"
+          },
+          "architecture_outline": {
+            "$ref": "#/components/schemas/ArchitectureOutline",
+            "default": {
+              "number_of_front_motors": 0,
+              "number_of_front_wheels": 0,
+              "number_of_rear_motors": 0,
+              "number_of_rear_wheels": 0
+            }
+          },
+          "energy_axle_split": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/ComponentAxle"
+            },
+            "type": "object",
+            "title": "Energy Axle Split",
+            "default": {}
+          },
+          "components_mass": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Mass"
+          },
+          "components_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Cost"
+          },
+          "battery_charge": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Battery Charge"
+          },
+          "time": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Time"
+          },
+          "distance": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Distance"
+          },
+          "vehicle_range": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vehicle Range"
+          },
+          "efficiency": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Efficiency"
+          },
+          "total_values": {
+            "$ref": "#/components/schemas/TransientTotalValues"
+          },
+          "requirement_solved_type": {
+            "type": "string",
+            "const": "dynamic",
+            "title": "Requirement Solved Type",
+            "default": "dynamic"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/DynamicRequirement"
+          },
+          "requirements": {
+            "items": {
+              "$ref": "#/components/schemas/StaticRequirement"
+            },
+            "type": "array",
+            "title": "Requirements"
+          },
+          "traction_limits": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/StaticRequirement"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Traction Limits"
+          },
+          "capability_curve": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapabilityCurve"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feasible",
+          "solved_components",
+          "time",
+          "distance",
+          "requirement",
+          "requirements",
+          "traction_limits",
+          "capability_curve"
+        ],
+        "title": "DynamicRequirementSolved",
+        "description": "Solution to dynamic requirement given to APP."
       },
       "ElectricChargeUnit": {
         "type": "string",
@@ -6428,6 +7560,82 @@
         "type": "object",
         "title": "InverterSimpleData",
         "description": "Wrapper for inverter simple model to handle units."
+      },
+      "JobErrorDetail": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "job_name": {
+            "type": "string",
+            "title": "Job Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "log_size_bytes": {
+            "type": "integer",
+            "title": "Log Size Bytes"
+          },
+          "input_size_bytes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Input Size Bytes"
+          },
+          "has_input": {
+            "type": "boolean",
+            "title": "Has Input"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "job_name",
+          "created_at",
+          "log_size_bytes",
+          "has_input"
+        ],
+        "title": "JobErrorDetail",
+        "description": "Detailed information about a failed job."
+      },
+      "JobErrorListItem": {
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "title": "Job Id"
+          },
+          "job_name": {
+            "type": "string",
+            "title": "Job Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "log_size_bytes": {
+            "type": "integer",
+            "title": "Log Size Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "job_name",
+          "created_at",
+          "log_size_bytes"
+        ],
+        "title": "JobErrorListItem",
+        "description": "Item in list of failed jobs."
       },
       "JobOutput": {
         "properties": {
@@ -7884,6 +9092,29 @@
         "title": "RatioUnit",
         "description": "Ratio Unit."
       },
+      "RequirementsSolved": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/StaticRequirementSolved"
+          },
+          {
+            "$ref": "#/components/schemas/DynamicRequirementSolved"
+          },
+          {
+            "$ref": "#/components/schemas/DriveCycleSolved"
+          }
+        ],
+        "title": "RequirementsSolved",
+        "description": "A way to get the actual component from the Union.\n\nUse RequirementsSolved() uses keywords arguments or dictionary.\nuse RequirementsSolved.model_validate() on an object or dictionary .\n\nhttps://docs.pydantic.dev/latest/concepts/models/#helper-funct",
+        "discriminator": {
+          "propertyName": "requirement_solved_type",
+          "mapping": {
+            "drive_cycle": "#/components/schemas/DriveCycleSolved",
+            "dynamic": "#/components/schemas/DynamicRequirementSolved",
+            "static": "#/components/schemas/StaticRequirementSolved"
+          }
+        }
+      },
       "ResistanceUnit": {
         "type": "string",
         "enum": [
@@ -7912,6 +9143,776 @@
         "title": "SaveState",
         "description": "Persistence state of a concept on the filesystem.\n\n``UNSAVED`` \u2014 concept was created in this session and has never been\nwritten to a user-chosen path (the default for new concepts).\n\n``SAVED`` \u2014 concept has been explicitly saved to a known path.\n\nExtending example: add ``MODIFIED`` here when tracking unsaved edits\nto an already-saved concept (\"dirty\" state)."
       },
+      "SolvedBattery": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "battery",
+            "title": "Solved Component Type",
+            "default": "battery"
+          },
+          "in_voltages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Voltages"
+          },
+          "out_voltages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Voltages"
+          },
+          "currents": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Currents"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "in_voltages",
+          "out_voltages"
+        ],
+        "title": "SolvedBattery",
+        "description": "Solved battery node."
+      },
+      "SolvedDisconnectClutch": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "clutch",
+            "title": "Solved Component Type",
+            "default": "clutch"
+          },
+          "in_speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Speeds"
+          },
+          "out_speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Speeds"
+          },
+          "in_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Torques"
+          },
+          "out_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Torques"
+          },
+          "disconnected": {
+            "items": {
+              "type": "boolean"
+            },
+            "type": "array",
+            "title": "Disconnected"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "in_speeds",
+          "out_speeds",
+          "in_torques",
+          "out_torques"
+        ],
+        "title": "SolvedDisconnectClutch",
+        "description": "Solved clutch."
+      },
+      "SolvedInverter": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "inverter",
+            "title": "Solved Component Type",
+            "default": "inverter"
+          },
+          "in_voltages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Voltages"
+          },
+          "out_voltages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Voltages"
+          },
+          "currents": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Currents"
+          },
+          "modulation_depths": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Modulation Depths"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "in_voltages",
+          "out_voltages"
+        ],
+        "title": "SolvedInverter",
+        "description": "Solved inverter node."
+      },
+      "SolvedMotor": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "motor",
+            "title": "Solved Component Type",
+            "default": "motor"
+          },
+          "in_voltages": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Voltages"
+          },
+          "speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Speeds"
+          },
+          "in_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Torques"
+          },
+          "out_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Torques"
+          },
+          "currents_d": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Currents D"
+          },
+          "currents_q": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Currents Q"
+          },
+          "currents": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Currents"
+          },
+          "power_factors": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Power Factors"
+          },
+          "temperatures_stator_winding": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Temperatures Stator Winding"
+          },
+          "temperatures_stator_winding_peak": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Temperatures Stator Winding Peak"
+          },
+          "temperatures_rotor": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Temperatures Rotor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "in_voltages",
+          "speeds",
+          "in_torques",
+          "out_torques",
+          "currents_d",
+          "currents_q"
+        ],
+        "title": "SolvedMotor",
+        "description": "Solved motor node."
+      },
+      "SolvedRoad": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "road",
+            "title": "Solved Component Type",
+            "default": "road"
+          },
+          "speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Speeds"
+          },
+          "in_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Torques"
+          },
+          "out_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Torques"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "speeds",
+          "in_torques",
+          "out_torques"
+        ],
+        "title": "SolvedRoad",
+        "description": "Solved road node."
+      },
+      "SolvedTransmission": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "transmission",
+            "title": "Solved Component Type",
+            "default": "transmission"
+          },
+          "gear_ratios": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Gear Ratios"
+          },
+          "gear_ratios_optimal": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Gear Ratios Optimal",
+            "default": [
+              0
+            ]
+          },
+          "in_speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Speeds"
+          },
+          "out_speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Speeds"
+          },
+          "in_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Torques"
+          },
+          "out_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Torques"
+          },
+          "losses_torque": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Torque"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "gear_ratios",
+          "in_speeds",
+          "out_speeds",
+          "in_torques",
+          "out_torques"
+        ],
+        "title": "SolvedTransmission",
+        "description": "Solved transmission node."
+      },
+      "SolvedWheel": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "axle": {
+            "$ref": "#/components/schemas/ComponentAxle",
+            "default": "None"
+          },
+          "side": {
+            "$ref": "#/components/schemas/ComponentSide",
+            "default": "None"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "in_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Powers"
+          },
+          "out_powers": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Powers"
+          },
+          "losses": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses"
+          },
+          "losses_ratio": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Losses Ratio"
+          },
+          "solved_component_type": {
+            "type": "string",
+            "const": "wheel",
+            "title": "Solved Component Type",
+            "default": "wheel"
+          },
+          "speeds": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Speeds"
+          },
+          "in_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "In Torques"
+          },
+          "out_torques": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "title": "Out Torques"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "in_powers",
+          "out_powers",
+          "losses",
+          "losses_ratio",
+          "speeds",
+          "in_torques",
+          "out_torques"
+        ],
+        "title": "SolvedWheel",
+        "description": "Solved wheel node."
+      },
       "SpeedUnit": {
         "type": "string",
         "enum": [
@@ -7922,6 +9923,181 @@
         ],
         "title": "SpeedUnit",
         "description": "Speed Unit."
+      },
+      "StaticRequirement": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "requirement",
+            "title": "Item Type",
+            "default": "requirement"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "S1"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "default": ""
+          },
+          "mass": {
+            "$ref": "#/components/schemas/Mass",
+            "default": {
+              "item_type": "config",
+              "name": "Default Mass Config",
+              "mass": 2000.0,
+              "add_components_mass": false,
+              "config_type": "mass"
+            }
+          },
+          "aero": {
+            "$ref": "#/components/schemas/Aero",
+            "default": {
+              "item_type": "config",
+              "name": "Default Aero Config",
+              "drag_coefficient": 0.4,
+              "cross_sectional_area": 2.0,
+              "config_type": "aero"
+            }
+          },
+          "wheel": {
+            "$ref": "#/components/schemas/conceptev_solver__vehicle_overview__WheelInput",
+            "default": {
+              "item_type": "config",
+              "name": "Wheel",
+              "mass": 0.0,
+              "cost": 0.0,
+              "rolling_radius": 0.3,
+              "rolling_resistance_coefficient": 0.02,
+              "traction_coefficient": 0.9,
+              "config_type": "wheel"
+            }
+          },
+          "deceleration_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DecelerationLimit"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state_of_charge": {
+            "type": "number",
+            "title": "State Of Charge",
+            "default": 1
+          },
+          "component_configurations": {
+            "$ref": "#/components/schemas/ComponentConfigurationSet",
+            "default": {
+              "configurations": []
+            }
+          },
+          "ambient_temperature": {
+            "type": "number",
+            "title": "Ambient Temperature",
+            "default": 293.15
+          },
+          "ancillary_load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AncillaryLoad"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "speed": {
+            "type": "number",
+            "title": "Speed"
+          },
+          "altitude": {
+            "type": "number",
+            "title": "Altitude",
+            "default": 0
+          },
+          "headwind": {
+            "type": "number",
+            "title": "Headwind",
+            "default": 0
+          },
+          "gradient": {
+            "type": "number",
+            "title": "Gradient",
+            "default": 0
+          },
+          "front_axle_split": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Front Axle Split"
+          },
+          "steady_state": {
+            "type": "boolean",
+            "title": "Steady State",
+            "default": false
+          },
+          "steady_state_capability_curve": {
+            "type": "boolean",
+            "title": "Steady State Capability Curve",
+            "default": false
+          },
+          "total_tractive_torque": {
+            "type": "number",
+            "title": "Total Tractive Torque"
+          },
+          "acceleration": {
+            "type": "number",
+            "title": "Acceleration"
+          },
+          "aero_force": {
+            "type": "number",
+            "title": "Aero Force"
+          },
+          "mass_force": {
+            "type": "number",
+            "title": "Mass Force"
+          },
+          "rolling_resistance_force": {
+            "type": "number",
+            "title": "Rolling Resistance Force"
+          },
+          "total_force": {
+            "type": "number",
+            "title": "Total Force"
+          },
+          "total_tractive_power": {
+            "type": "number",
+            "title": "Total Tractive Power"
+          },
+          "voltage_oc": {
+            "type": "number",
+            "title": "Voltage Oc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "speed",
+          "total_tractive_torque",
+          "acceleration",
+          "aero_force",
+          "mass_force",
+          "rolling_resistance_force",
+          "total_force",
+          "total_tractive_power",
+          "voltage_oc"
+        ],
+        "title": "StaticRequirement",
+        "description": "Static requirement with both torque and acceleration."
       },
       "StaticRequirementInput": {
         "properties": {
@@ -8240,6 +10416,152 @@
         "title": "StaticRequirementOutput",
         "description": "Static Requirement (Acceleration) Output."
       },
+      "StaticRequirementSolved": {
+        "properties": {
+          "feasible": {
+            "type": "boolean",
+            "title": "Feasible"
+          },
+          "outcome_message": {
+            "type": "string",
+            "title": "Outcome Message",
+            "default": ""
+          },
+          "solved_components": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SolvedBattery"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedInverter"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedMotor"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedTransmission"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedDisconnectClutch"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedWheel"
+                },
+                {
+                  "$ref": "#/components/schemas/SolvedRoad"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "solved_component_type",
+                "mapping": {
+                  "battery": "#/components/schemas/SolvedBattery",
+                  "clutch": "#/components/schemas/SolvedDisconnectClutch",
+                  "inverter": "#/components/schemas/SolvedInverter",
+                  "motor": "#/components/schemas/SolvedMotor",
+                  "road": "#/components/schemas/SolvedRoad",
+                  "transmission": "#/components/schemas/SolvedTransmission",
+                  "wheel": "#/components/schemas/SolvedWheel"
+                }
+              }
+            },
+            "type": "array",
+            "title": "Solved Components"
+          },
+          "architecture_outline": {
+            "$ref": "#/components/schemas/ArchitectureOutline",
+            "default": {
+              "number_of_front_motors": 0,
+              "number_of_front_wheels": 0,
+              "number_of_rear_motors": 0,
+              "number_of_rear_wheels": 0
+            }
+          },
+          "energy_axle_split": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/ComponentAxle"
+            },
+            "type": "object",
+            "title": "Energy Axle Split",
+            "default": {}
+          },
+          "components_mass": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Mass"
+          },
+          "components_cost": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Components Cost"
+          },
+          "requirement_solved_type": {
+            "type": "string",
+            "const": "static",
+            "title": "Requirement Solved Type",
+            "default": "static"
+          },
+          "requirement": {
+            "$ref": "#/components/schemas/StaticRequirement"
+          },
+          "traction_limit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StaticRequirement"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capability_curve": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CapabilityCurve"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feasible",
+          "solved_components",
+          "requirement",
+          "traction_limit",
+          "capability_curve"
+        ],
+        "title": "StaticRequirementSolved",
+        "description": "Solution to static requirement given to APP."
+      },
       "SurfaceConditionTractionConfigs": {
         "type": "string",
         "enum": [
@@ -8446,7 +10768,7 @@
           "wheel": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/WheelInput"
+                "$ref": "#/components/schemas/src__v2__models__configurations__WheelInput"
               },
               {
                 "type": "null"
@@ -8630,6 +10952,74 @@
         ],
         "title": "TransientCalculationPoint",
         "description": "Drive Cycle Point.\n\nindex (int): index of the point within the calculation\nduration (float): length of the time step\nspeed (float): speed at the end of the time step\ngradient (float): gradient of the time step\ndistance (float): distance travelled during the time step\nacceleration (float): acceleration during the time step, calculate from\n                      the speed of this point and the previous point"
+      },
+      "TransientTotalValues": {
+        "properties": {
+          "energy_consumed": {
+            "type": "number",
+            "title": "Energy Consumed",
+            "default": 0
+          },
+          "energy_recovered": {
+            "type": "number",
+            "title": "Energy Recovered",
+            "default": 0
+          },
+          "net_energy_consumed": {
+            "type": "number",
+            "title": "Net Energy Consumed",
+            "default": 0
+          },
+          "energy_charging": {
+            "type": "number",
+            "title": "Energy Charging",
+            "default": 0
+          },
+          "aero_contribution": {
+            "type": "number",
+            "title": "Aero Contribution",
+            "default": 0
+          },
+          "rolling_resistance_contribution": {
+            "type": "number",
+            "title": "Rolling Resistance Contribution",
+            "default": 0
+          },
+          "mass_contribution": {
+            "type": "number",
+            "title": "Mass Contribution",
+            "default": 0
+          },
+          "ancillary_load": {
+            "type": "number",
+            "title": "Ancillary Load",
+            "default": 0
+          },
+          "loss_by_component": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Loss By Component"
+          },
+          "loss_by_component_ratio": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Loss By Component Ratio"
+          },
+          "efficiency_by_component": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Efficiency By Component"
+          }
+        },
+        "type": "object",
+        "title": "TransientTotalValues",
+        "description": "Total values over the course of a transient calculation."
       },
       "TransmissionLossCoefficientsInput": {
         "properties": {
@@ -9279,81 +11669,6 @@
         "title": "VolumetricFlowRateUnit",
         "description": "Unit of volumetric flow rate."
       },
-      "WheelInput": {
-        "properties": {
-          "item_type": {
-            "type": "string",
-            "const": "config",
-            "title": "Item Type",
-            "default": "config"
-          },
-          "name": {
-            "type": "string",
-            "title": "Name",
-            "default": "Wheel"
-          },
-          "mass": {
-            "type": "number",
-            "title": "Mass",
-            "default": 0
-          },
-          "cost": {
-            "type": "number",
-            "title": "Cost",
-            "default": 0
-          },
-          "rolling_radius": {
-            "type": "number",
-            "title": "Rolling Radius",
-            "default": 0.3
-          },
-          "rolling_resistance_coefficient": {
-            "type": "number",
-            "title": "Rolling Resistance Coefficient",
-            "default": 0.02
-          },
-          "rolling_resistance_key": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/WheelRollingResistanceConfigs"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "traction_coefficient": {
-            "type": "number",
-            "title": "Traction Coefficient",
-            "default": 0.9
-          },
-          "traction_coefficient_key": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/SurfaceConditionTractionConfigs"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "config_type": {
-            "type": "string",
-            "const": "wheel",
-            "title": "Config Type",
-            "default": "wheel"
-          },
-          "part_type": {
-            "type": "string",
-            "const": "configuration",
-            "title": "Part Type",
-            "default": "configuration"
-          }
-        },
-        "type": "object",
-        "title": "WheelInput",
-        "description": "Wheel Input."
-      },
       "WheelOutput": {
         "properties": {
           "id": {
@@ -9445,6 +11760,150 @@
         ],
         "title": "WheelRollingResistanceConfigs",
         "description": "Condition on wheels which affect the rolling resistance coefficient."
+      },
+      "conceptev_solver__vehicle_overview__WheelInput": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "config",
+            "title": "Item Type",
+            "default": "config"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Wheel"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "rolling_radius": {
+            "type": "number",
+            "title": "Rolling Radius",
+            "default": 0.3
+          },
+          "rolling_resistance_coefficient": {
+            "type": "number",
+            "title": "Rolling Resistance Coefficient",
+            "default": 0.02
+          },
+          "rolling_resistance_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WheelRollingResistanceConfigs"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "traction_coefficient": {
+            "type": "number",
+            "title": "Traction Coefficient",
+            "default": 0.9
+          },
+          "traction_coefficient_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SurfaceConditionTractionConfigs"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config_type": {
+            "type": "string",
+            "const": "wheel",
+            "title": "Config Type",
+            "default": "wheel"
+          }
+        },
+        "type": "object",
+        "title": "SolverWheelInput",
+        "description": "Wheel as a configuration.\n\nThis is what is stored in the database and the class used for creation."
+      },
+      "src__v2__models__configurations__WheelInput": {
+        "properties": {
+          "item_type": {
+            "type": "string",
+            "const": "config",
+            "title": "Item Type",
+            "default": "config"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": "Wheel"
+          },
+          "mass": {
+            "type": "number",
+            "title": "Mass",
+            "default": 0
+          },
+          "cost": {
+            "type": "number",
+            "title": "Cost",
+            "default": 0
+          },
+          "rolling_radius": {
+            "type": "number",
+            "title": "Rolling Radius",
+            "default": 0.3
+          },
+          "rolling_resistance_coefficient": {
+            "type": "number",
+            "title": "Rolling Resistance Coefficient",
+            "default": 0.02
+          },
+          "rolling_resistance_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/WheelRollingResistanceConfigs"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "traction_coefficient": {
+            "type": "number",
+            "title": "Traction Coefficient",
+            "default": 0.9
+          },
+          "traction_coefficient_key": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SurfaceConditionTractionConfigs"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "config_type": {
+            "type": "string",
+            "const": "wheel",
+            "title": "Config Type",
+            "default": "wheel"
+          },
+          "part_type": {
+            "type": "string",
+            "const": "configuration",
+            "title": "Part Type",
+            "default": "configuration"
+          }
+        },
+        "type": "object",
+        "title": "WheelInput",
+        "description": "Wheel Input."
       }
     },
     "securitySchemes": {
@@ -9454,10 +11913,5 @@
         "name": "Authorization"
       }
     }
-  },
-  "servers": [
-    {
-      "url": "/api"
-    }
-  ]
+  }
 }

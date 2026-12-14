@@ -33,7 +33,7 @@ class TransmissionLossMapInput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.transmission_loss_map_data import TransmissionLossMapData
+        from ..models.transmission_loss_map_data import TransmissionLossMapData  # noqa: PLC0415
 
         loss_map_data_id = self.loss_map_data_id
 
@@ -95,7 +95,7 @@ class TransmissionLossMapInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.transmission_loss_map_data import TransmissionLossMapData
+        from ..models.transmission_loss_map_data import TransmissionLossMapData  # noqa: PLC0415
 
         d = dict(src_dict)
         loss_map_data_id = d.pop("loss_map_data_id")

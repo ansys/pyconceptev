@@ -17,6 +17,7 @@ T = TypeVar("T", bound="ValidationError")
 
 @_attrs_define
 class ValidationError:
+
     loc: list[int | str]
     msg: str
     type_: str
@@ -59,7 +60,7 @@ class ValidationError:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.validation_error_context import ValidationErrorContext
+        from ..models.validation_error_context import ValidationErrorContext  # noqa: PLC0415
 
         d = dict(src_dict)
         loc = []

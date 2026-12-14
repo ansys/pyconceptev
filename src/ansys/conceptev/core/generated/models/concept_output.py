@@ -43,6 +43,9 @@ class ConceptOutput:
 
     id: str
     name: str | Unset = "Study"
+    """ Filesystem backend: only used to pick the initial .cev filename on creation. On update, this must match the
+    concept's current file name (409 if not) -- rename via POST /concept/{id}/save instead. MongoDB backend: stored
+    and updated as given. """
     user_id: None | str | Unset = UNSET
     project_id: None | str | Unset = UNSET
     design_id: None | str | Unset = UNSET
@@ -87,23 +90,27 @@ class ConceptOutput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.aero_output import AeroOutput
-        from ..models.battery_fixed_voltages_output import BatteryFixedVoltagesOutput
-        from ..models.battery_lookup_table_output import BatteryLookupTableOutput
-        from ..models.deceleration_limit_output import DecelerationLimitOutput
-        from ..models.drive_cycle_requirement_output import DriveCycleRequirementOutput
-        from ..models.dynamic_requirement_output import DynamicRequirementOutput
-        from ..models.inverter_analytical_output import InverterAnalyticalOutput
-        from ..models.inverter_loss_map_output import InverterLossMapOutput
-        from ..models.mass_output import MassOutput
-        from ..models.motor_lab_output import MotorLabOutput
-        from ..models.motor_loss_map_output import MotorLossMapOutput
-        from ..models.motor_torque_curves_output import MotorTorqueCurvesOutput
-        from ..models.transmission_loss_coefficients_output import (
+        from ..models.aero_output import AeroOutput  # noqa: PLC0415
+        from ..models.battery_fixed_voltages_output import (  # noqa: PLC0415
+            BatteryFixedVoltagesOutput,
+        )
+        from ..models.battery_lookup_table_output import BatteryLookupTableOutput  # noqa: PLC0415
+        from ..models.deceleration_limit_output import DecelerationLimitOutput  # noqa: PLC0415
+        from ..models.drive_cycle_requirement_output import (  # noqa: PLC0415
+            DriveCycleRequirementOutput,
+        )
+        from ..models.dynamic_requirement_output import DynamicRequirementOutput  # noqa: PLC0415
+        from ..models.inverter_analytical_output import InverterAnalyticalOutput  # noqa: PLC0415
+        from ..models.inverter_loss_map_output import InverterLossMapOutput  # noqa: PLC0415
+        from ..models.mass_output import MassOutput  # noqa: PLC0415
+        from ..models.motor_lab_output import MotorLabOutput  # noqa: PLC0415
+        from ..models.motor_loss_map_output import MotorLossMapOutput  # noqa: PLC0415
+        from ..models.motor_torque_curves_output import MotorTorqueCurvesOutput  # noqa: PLC0415
+        from ..models.transmission_loss_coefficients_output import (  # noqa: PLC0415
             TransmissionLossCoefficientsOutput,
         )
-        from ..models.transmission_loss_map_output import TransmissionLossMapOutput
-        from ..models.wheel_output import WheelOutput
+        from ..models.transmission_loss_map_output import TransmissionLossMapOutput  # noqa: PLC0415
+        from ..models.wheel_output import WheelOutput  # noqa: PLC0415
 
         id = self.id
 
@@ -263,30 +270,34 @@ class ConceptOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.aero_output import AeroOutput
-        from ..models.ancillary_load_output import AncillaryLoadOutput
-        from ..models.architecture_output import ArchitectureOutput
-        from ..models.battery_fixed_voltages_output import BatteryFixedVoltagesOutput
-        from ..models.battery_lookup_table_output import BatteryLookupTableOutput
-        from ..models.concept_job_record import ConceptJobRecord
-        from ..models.deceleration_limit_output import DecelerationLimitOutput
-        from ..models.disconnect_clutch_output import DisconnectClutchOutput
-        from ..models.drive_cycle_output import DriveCycleOutput
-        from ..models.drive_cycle_requirement_output import DriveCycleRequirementOutput
-        from ..models.dynamic_requirement_output import DynamicRequirementOutput
-        from ..models.file_item_output import FileItemOutput
-        from ..models.inverter_analytical_output import InverterAnalyticalOutput
-        from ..models.inverter_loss_map_output import InverterLossMapOutput
-        from ..models.mass_output import MassOutput
-        from ..models.motor_lab_output import MotorLabOutput
-        from ..models.motor_loss_map_output import MotorLossMapOutput
-        from ..models.motor_torque_curves_output import MotorTorqueCurvesOutput
-        from ..models.static_requirement_output import StaticRequirementOutput
-        from ..models.transmission_loss_coefficients_output import (
+        from ..models.aero_output import AeroOutput  # noqa: PLC0415
+        from ..models.ancillary_load_output import AncillaryLoadOutput  # noqa: PLC0415
+        from ..models.architecture_output import ArchitectureOutput  # noqa: PLC0415
+        from ..models.battery_fixed_voltages_output import (  # noqa: PLC0415
+            BatteryFixedVoltagesOutput,
+        )
+        from ..models.battery_lookup_table_output import BatteryLookupTableOutput  # noqa: PLC0415
+        from ..models.concept_job_record import ConceptJobRecord  # noqa: PLC0415
+        from ..models.deceleration_limit_output import DecelerationLimitOutput  # noqa: PLC0415
+        from ..models.disconnect_clutch_output import DisconnectClutchOutput  # noqa: PLC0415
+        from ..models.drive_cycle_output import DriveCycleOutput  # noqa: PLC0415
+        from ..models.drive_cycle_requirement_output import (  # noqa: PLC0415
+            DriveCycleRequirementOutput,
+        )
+        from ..models.dynamic_requirement_output import DynamicRequirementOutput  # noqa: PLC0415
+        from ..models.file_item_output import FileItemOutput  # noqa: PLC0415
+        from ..models.inverter_analytical_output import InverterAnalyticalOutput  # noqa: PLC0415
+        from ..models.inverter_loss_map_output import InverterLossMapOutput  # noqa: PLC0415
+        from ..models.mass_output import MassOutput  # noqa: PLC0415
+        from ..models.motor_lab_output import MotorLabOutput  # noqa: PLC0415
+        from ..models.motor_loss_map_output import MotorLossMapOutput  # noqa: PLC0415
+        from ..models.motor_torque_curves_output import MotorTorqueCurvesOutput  # noqa: PLC0415
+        from ..models.static_requirement_output import StaticRequirementOutput  # noqa: PLC0415
+        from ..models.transmission_loss_coefficients_output import (  # noqa: PLC0415
             TransmissionLossCoefficientsOutput,
         )
-        from ..models.transmission_loss_map_output import TransmissionLossMapOutput
-        from ..models.wheel_output import WheelOutput
+        from ..models.transmission_loss_map_output import TransmissionLossMapOutput  # noqa: PLC0415
+        from ..models.wheel_output import WheelOutput  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

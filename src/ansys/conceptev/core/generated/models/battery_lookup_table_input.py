@@ -34,7 +34,7 @@ class BatteryLookupTableInput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.battery_lookup_table_data import BatteryLookupTableData
+        from ..models.battery_lookup_table_data import BatteryLookupTableData  # noqa: PLC0415
 
         lookup_table_data_id = self.lookup_table_data_id
 
@@ -94,8 +94,8 @@ class BatteryLookupTableInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.battery_lookup_table_data import BatteryLookupTableData
-        from ..models.battery_state import BatteryState
+        from ..models.battery_lookup_table_data import BatteryLookupTableData  # noqa: PLC0415
+        from ..models.battery_state import BatteryState  # noqa: PLC0415
 
         d = dict(src_dict)
         lookup_table_data_id = d.pop("lookup_table_data_id")

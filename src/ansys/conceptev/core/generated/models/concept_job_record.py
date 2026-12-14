@@ -32,6 +32,7 @@ class ConceptJobRecord:
     min_time_left: float | Unset = 0.0
     max_time_left: float | Unset = 0.0
     time_taken: float | Unset = 0.0
+    created_on: float | Unset = 0.0
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -71,6 +72,8 @@ class ConceptJobRecord:
 
         time_taken = self.time_taken
 
+        created_on = self.created_on
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -99,6 +102,8 @@ class ConceptJobRecord:
             field_dict["max_time_left"] = max_time_left
         if time_taken is not UNSET:
             field_dict["time_taken"] = time_taken
+        if created_on is not UNSET:
+            field_dict["created_on"] = created_on
 
         return field_dict
 
@@ -145,6 +150,8 @@ class ConceptJobRecord:
 
         time_taken = d.pop("time_taken", UNSET)
 
+        created_on = d.pop("created_on", UNSET)
+
         concept_job_record = cls(
             id=id,
             name=name,
@@ -158,6 +165,7 @@ class ConceptJobRecord:
             min_time_left=min_time_left,
             max_time_left=max_time_left,
             time_taken=time_taken,
+            created_on=created_on,
         )
 
         concept_job_record.additional_properties = d

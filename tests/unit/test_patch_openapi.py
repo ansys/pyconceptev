@@ -170,3 +170,26 @@ def test_patch_pipeline_applies_binary_normalization() -> None:
     assert patched_file_prop["format"] == "binary"
     assert "contentMediaType" not in patched_file_prop
     assert any("Normalized binary upload marker" in change for change in changes)
+
+
+def test_patch_pipeline_preserves_distinct_wheel_inputs() -> None:
+    patch_openapi = _load_patch_openapi_module()
+    spec = {
+        "components": {
+            "schemas": {
+                "conceptev_solver__vehicle_overview__WheelInput": {"title": "WheelInput"},
+                "src__v2__models__configurations__WheelInput": {"title": "WheelInput"},
+            }
+        }
+    }
+
+    patched, changes = patch_openapi.patch(spec)
+
+    schemas = patched["components"]["schemas"]
+    assert schemas["conceptev_solver__vehicle_overview__WheelInput"]["title"] == "SolverWheelInput"
+    assert schemas["src__v2__models__configurations__WheelInput"]["title"] == "WheelInput"
+    assert spec["components"]["schemas"]["conceptev_solver__vehicle_overview__WheelInput"] == {
+        "title": "WheelInput"
+    }
+    assert len(changes) == 1
+    assert patch_openapi.patch(patched) == (patched, [])
