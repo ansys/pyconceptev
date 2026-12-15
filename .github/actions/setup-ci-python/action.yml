@@ -1,0 +1,29 @@
+name: Set up trusted CI Python
+description: Select Python and secure its hosted Linux interpreter path for pipx.
+inputs:
+  python-version:
+    description: Python version used by the following shared action.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Secure hosted Python interpreter permissions
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        python - <<'PY'
+        from pathlib import Path
+        import stat
+        import subprocess
+        import sys
+
+        interpreter = Path(sys.executable)
+        resolved = interpreter.resolve()
+        paths = {interpreter, resolved, *interpreter.parents, *resolved.parents}
+        writable = sorted(str(path) for path in paths if path.stat().st_mode & (stat.S_IWGRP | stat.S_IWOTH))
+        if writable:
+            subprocess.run(["sudo", "chmod", "go-w", *writable], check=True)
+        PY
