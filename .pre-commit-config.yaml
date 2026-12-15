@@ -33,11 +33,10 @@ repos:
            "-w",
            "--skip=poetry.lock,doc/styles/config/vocabularies/ANSYS/accept.txt"]
 
-- repo: https://github.com/pycqa/pydocstyle
-  rev: 6.3.0
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.7
   hooks:
-  - id: pydocstyle
-    additional_dependencies: [tomli]
+  - id: ruff-check
     exclude: "^(tests|examples|src/ansys/conceptev/core/generated|schema)"
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
