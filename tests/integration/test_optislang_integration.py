@@ -38,6 +38,13 @@ from ansys.conceptev.core import app, auth, exceptions
 
 DATA_DIR = Path(__file__).parent
 
+CLOUD_JOB_SERVICE_UNAVAILABLE = pytest.mark.skip(
+    reason=(
+        "ConceptEV cloud job service is down (confirmed 2026-12-15). "
+        "Remove this marker and its decorators when the service is restored."
+    )
+)
+
 
 @pytest.fixture
 def msal_app():
@@ -348,11 +355,13 @@ def test_hpc_endpoint(hpc_id):
     assert len(hpc_id) > 0, "HPC ID should not be empty"
 
 
+@CLOUD_JOB_SERVICE_UNAVAILABLE
 def test_submit_job(job_info):
     assert isinstance(job_info, dict)
     assert "job_id" in job_info
 
 
+@CLOUD_JOB_SERVICE_UNAVAILABLE
 def test_get_status(job_info, token):
     """Smoke-test that ocm.get_status returns a non-empty uppercase string for a submitted job."""
     from ansys.conceptev.core import ocm
@@ -363,6 +372,7 @@ def test_get_status(job_info, token):
     assert status == status.upper()
 
 
+@CLOUD_JOB_SERVICE_UNAVAILABLE
 def test_diagnose_status_transport(job_info, token):
     """Diagnostic: print the raw OCM REST status fields and a sample of WebSocket messages.
 
@@ -489,6 +499,7 @@ def test_diagnose_status_transport(job_info, token):
     assert True
 
 
+@CLOUD_JOB_SERVICE_UNAVAILABLE
 def test_read_results(read_results):
     """Test reading results from the job."""
     assert isinstance(read_results, list)
@@ -497,6 +508,7 @@ def test_read_results(read_results):
     assert "requirements" in read_results[0], "Each result item must contain 'requirements' key"
 
 
+@CLOUD_JOB_SERVICE_UNAVAILABLE
 def test_console_log(read_results, console_log):
     """Test reading the console log."""
     assert isinstance(console_log, str)
