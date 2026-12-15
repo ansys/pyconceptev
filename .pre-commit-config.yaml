@@ -1,31 +1,31 @@
 repos:
 
 - repo: https://github.com/psf/black
-  rev: 24.4.2  # IF VERSION CHANGES --> MODIFY "blacken-docs" MANUALLY AS WELL!!
+  rev: 26.12.0  # IF VERSION CHANGES --> MODIFY "blacken-docs" MANUALLY AS WELL!!
   hooks:
   - id: black
     exclude: ^schema/
 
 - repo: https://github.com/adamchainz/blacken-docs
-  rev: 1.16.0
+  rev: 1.21.0
   hooks:
   - id: blacken-docs
-    additional_dependencies: [black==24.4.2]
+    additional_dependencies: [black==26.12.0]
 
 - repo: https://github.com/pycqa/isort
-  rev: 5.13.2
+  rev: 9.0.2
   hooks:
   - id: isort
     exclude: ^schema/
 
 - repo: https://github.com/PyCQA/flake8
-  rev: 7.0.0
+  rev: 7.5.0
   hooks:
   - id: flake8
     exclude: ^schema/
 
 - repo: https://github.com/codespell-project/codespell
-  rev: v2.2.6
+  rev: v2.4.3
   hooks:
   - id: codespell
     args: ["--ignore-words", "doc/styles/config/vocabularies/ANSYS/accept.txt",
@@ -40,14 +40,14 @@ repos:
     exclude: "^(tests|examples|src/ansys/conceptev/core/generated|schema)"
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.4.0
+  rev: v6.0.0
   hooks:
   - id: check-merge-conflict
   - id: check-yaml
   - id: trailing-whitespace
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: v0.8.0
+  rev: v0.8.5
   hooks:
     - id: add-license-headers
       args:
@@ -61,6 +61,6 @@ repos:
   -   id: check-pre-commit-ci-config
 
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.28.2
+  rev: 0.40.0
   hooks:
     - id: check-github-workflows
