@@ -34,7 +34,9 @@ class InverterLossMapOutput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.inverter_loss_map_data_stored import InverterLossMapDataStored
+        from ..models.inverter_loss_map_data_stored import (  # noqa: PLC0415
+            InverterLossMapDataStored,
+        )
 
         id = self.id
 
@@ -103,7 +105,9 @@ class InverterLossMapOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.inverter_loss_map_data_stored import InverterLossMapDataStored
+        from ..models.inverter_loss_map_data_stored import (  # noqa: PLC0415
+            InverterLossMapDataStored,
+        )
 
         d = dict(src_dict)
         id = d.pop("id")

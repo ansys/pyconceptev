@@ -6,8 +6,10 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.get_job_file_converted_response_200_item import GetJobFileConvertedResponse200Item
+from ...models.drive_cycle_solved import DriveCycleSolved
+from ...models.dynamic_requirement_solved import DynamicRequirementSolved
 from ...models.http_validation_error import HTTPValidationError
+from ...models.static_requirement_solved import StaticRequirementSolved
 from ...types import Response
 
 
@@ -31,12 +33,47 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item] | None:
+) -> (
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+    | None
+):
     if response.status_code == 200:
         response_200 = []
         _response_200 = response.json()
         for response_200_item_data in _response_200:
-            response_200_item = GetJobFileConvertedResponse200Item.from_dict(response_200_item_data)
+
+            def _parse_response_200_item(
+                data: object,
+            ) -> DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved:
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    componentsschemas_requirements_solved_type_0 = (
+                        StaticRequirementSolved.from_dict(data)
+                    )
+
+                    return componentsschemas_requirements_solved_type_0
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    componentsschemas_requirements_solved_type_1 = (
+                        DynamicRequirementSolved.from_dict(data)
+                    )
+
+                    return componentsschemas_requirements_solved_type_1
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
+                if not isinstance(data, dict):
+                    raise TypeError()
+                componentsschemas_requirements_solved_type_2 = DriveCycleSolved.from_dict(data)
+
+                return componentsschemas_requirements_solved_type_2
+
+            response_200_item = _parse_response_200_item(response_200_item_data)
 
             response_200.append(response_200_item)
 
@@ -63,7 +100,11 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]]:
+) -> Response[
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +119,11 @@ def sync_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]]:
+) -> Response[
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+]:
     """Get Job File Converted
 
      Retrieve a job output file with values converted to the caller's units.
@@ -97,7 +142,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]]
+        Response[Any | HTTPValidationError | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]]
     """
 
     kwargs = _get_kwargs(
@@ -119,7 +164,12 @@ def sync(
     file_id: str,
     *,
     client: AuthenticatedClient,
-) -> Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item] | None:
+) -> (
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+    | None
+):
     """Get Job File Converted
 
      Retrieve a job output file with values converted to the caller's units.
@@ -138,7 +188,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]
+        Any | HTTPValidationError | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
     """
 
     return sync_detailed(
@@ -155,7 +205,11 @@ async def asyncio_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient,
-) -> Response[Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]]:
+) -> Response[
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+]:
     """Get Job File Converted
 
      Retrieve a job output file with values converted to the caller's units.
@@ -174,7 +228,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]]
+        Response[Any | HTTPValidationError | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]]
     """
 
     kwargs = _get_kwargs(
@@ -194,7 +248,12 @@ async def asyncio(
     file_id: str,
     *,
     client: AuthenticatedClient,
-) -> Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item] | None:
+) -> (
+    Any
+    | HTTPValidationError
+    | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
+    | None
+):
     """Get Job File Converted
 
      Retrieve a job output file with values converted to the caller's units.
@@ -213,7 +272,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | HTTPValidationError | list[GetJobFileConvertedResponse200Item]
+        Any | HTTPValidationError | list[DriveCycleSolved | DynamicRequirementSolved | StaticRequirementSolved]
     """
 
     return (

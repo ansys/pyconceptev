@@ -179,7 +179,7 @@ class DriveCycleRequirementInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.component_configuration_set import ComponentConfigurationSet
+        from ..models.component_configuration_set import ComponentConfigurationSet  # noqa: PLC0415
 
         d = dict(src_dict)
         aero_id = d.pop("aero_id")

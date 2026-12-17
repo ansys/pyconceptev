@@ -46,6 +46,7 @@ T = TypeVar("T", bound="UnitChoicesUnitTypeToUnitMap")
 
 @_attrs_define
 class UnitChoicesUnitTypeToUnitMap:
+
     additional_properties: dict[
         str,
         AccelerationUnit
@@ -82,6 +83,7 @@ class UnitChoicesUnitTypeToUnitMap:
 
         field_dict: dict[str, Any] = {}
         for prop_name, prop in self.additional_properties.items():
+
             if isinstance(prop, str):
                 field_dict[prop_name] = prop
             elif isinstance(prop, str):

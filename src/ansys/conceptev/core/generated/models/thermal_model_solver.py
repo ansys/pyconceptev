@@ -67,9 +67,13 @@ class ThermalModelSolver:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.thermal_model_solver_loss_map import ThermalModelSolverLossMap
-        from ..models.thermal_model_solver_temperature_map import ThermalModelSolverTemperatureMap
-        from ..models.thermal_network import ThermalNetwork
+        from ..models.thermal_model_solver_loss_map import (  # noqa: PLC0415
+            ThermalModelSolverLossMap,
+        )
+        from ..models.thermal_model_solver_temperature_map import (  # noqa: PLC0415
+            ThermalModelSolverTemperatureMap,
+        )
+        from ..models.thermal_network import ThermalNetwork  # noqa: PLC0415
 
         d = dict(src_dict)
         network = ThermalNetwork.from_dict(d.pop("network"))

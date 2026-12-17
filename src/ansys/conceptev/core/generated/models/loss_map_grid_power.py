@@ -28,7 +28,7 @@ class LossMapGridPower:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.loss_map_grid_power_meta_data import LossMapGridPowerMetaData
+        from ..models.loss_map_grid_power_meta_data import LossMapGridPowerMetaData  # noqa: PLC0415
 
         speeds = self.speeds
 
@@ -78,7 +78,7 @@ class LossMapGridPower:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.loss_map_grid_power_meta_data import LossMapGridPowerMetaData
+        from ..models.loss_map_grid_power_meta_data import LossMapGridPowerMetaData  # noqa: PLC0415
 
         d = dict(src_dict)
         speeds = cast(list[float], d.pop("speeds"))

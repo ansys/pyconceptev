@@ -3,5 +3,5 @@
 Regenerate with: python scripts/generate_client.py
 """
 
-SPEC_VERSION = "0.2.207"
-GENERATED_AT = "2026-09-24T10:06:55+00:00"
+SPEC_VERSION = "0.2.231"
+GENERATED_AT = "2026-12-14T15:47:54+00:00"

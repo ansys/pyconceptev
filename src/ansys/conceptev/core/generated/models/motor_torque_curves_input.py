@@ -31,7 +31,7 @@ class MotorTorqueCurvesInput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.motor_torque_curves_data import MotorTorqueCurvesData
+        from ..models.motor_torque_curves_data import MotorTorqueCurvesData  # noqa: PLC0415
 
         torque_curves_data_id = self.torque_curves_data_id
 
@@ -85,7 +85,7 @@ class MotorTorqueCurvesInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.motor_torque_curves_data import MotorTorqueCurvesData
+        from ..models.motor_torque_curves_data import MotorTorqueCurvesData  # noqa: PLC0415
 
         d = dict(src_dict)
         torque_curves_data_id = d.pop("torque_curves_data_id")

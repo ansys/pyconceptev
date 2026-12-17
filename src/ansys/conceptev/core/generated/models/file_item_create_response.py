@@ -55,7 +55,7 @@ class FileItemCreateResponse:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.file_item_create_response_calculated_values import (
+        from ..models.file_item_create_response_calculated_values import (  # noqa: PLC0415
             FileItemCreateResponseCalculatedValues,
         )
 

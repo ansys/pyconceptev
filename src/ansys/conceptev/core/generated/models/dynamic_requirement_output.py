@@ -51,7 +51,7 @@ class DynamicRequirementOutput:
     altitude: float | Unset = 0.0
     headwind: float | Unset = 0.0
     gradient: float | Unset = 0.0
-    max_capability: bool | Unset = False
+    max_capability: bool | Unset = True
     front_axle_split: float | None | Unset = UNSET
     steady_state_capability_curve: bool | Unset = False
     requirement_input_type: Literal["dynamic"] | Unset = "dynamic"
@@ -219,7 +219,7 @@ class DynamicRequirementOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.component_configuration_set import ComponentConfigurationSet
+        from ..models.component_configuration_set import ComponentConfigurationSet  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

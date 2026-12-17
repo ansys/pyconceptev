@@ -36,9 +36,9 @@ class TotalTractiveTorqueGraphInput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.aero import Aero
-        from ..models.mass import Mass
-        from ..models.wheel_input import WheelInput
+        from ..models.aero import Aero  # noqa: PLC0415
+        from ..models.mass import Mass  # noqa: PLC0415
+        from ..models.wheel_input import WheelInput  # noqa: PLC0415
 
         max_speed = self.max_speed
 
@@ -108,9 +108,9 @@ class TotalTractiveTorqueGraphInput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.aero import Aero
-        from ..models.mass import Mass
-        from ..models.wheel_input import WheelInput
+        from ..models.aero import Aero  # noqa: PLC0415
+        from ..models.mass import Mass  # noqa: PLC0415
+        from ..models.wheel_input import WheelInput  # noqa: PLC0415
 
         d = dict(src_dict)
         max_speed = d.pop("max_speed")

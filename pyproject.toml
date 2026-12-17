@@ -6,7 +6,7 @@ build-backend = "poetry.core.masonry.api"
 # Check https://python-poetry.org/docs/pyproject/ for all available sections
 name = "ansys-conceptev-core"
 description = "A Python wrapper for Ansys Conceptev core"
-version = "0.10.dev0"
+version = "0.13.0"
 license = "MIT"
 authors = ["ANSYS, Inc. <pyansys.core@ansys.com>"]
 maintainers = ["ANSYS, Inc. <pyansys.core@ansys.com>"]
@@ -43,6 +43,7 @@ email-validator = "^2.2.0"
 tenacity = ">=8.2.3,<10.0.0"
 truststore = {version = "^0.10.4", python = ">=3.11,<4.0"}
 pydantic = ">=2.11"
+python-dateutil = ">=2.8.0"
 [tool.poetry.group.dev.dependencies] # Common packages for test and examples
 plotly = ">=5.18,<8.0"
 tox = "^4.15.1"
@@ -70,6 +71,8 @@ watchfiles = ">=1.0.5"
 python-calamine = ">=0.4.0"
 rpds-py = ">=0.24.0"
 openapi-python-client = {python = ">=3.11,<4.0"}
+black = "24.4.2"
+isort = "5.13.2"
 
 # Optional documentation dependencies
 [tool.poetry.group.doc]

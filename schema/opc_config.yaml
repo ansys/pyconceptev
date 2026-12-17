@@ -14,7 +14,8 @@ docstrings_on_attributes: true
 # duplicate case-folded enum keys (e.g. "MJ" / "mJ" in EnergyUnit).
 literal_enums: true
 
-# Post-generation hooks — default ruff lint + format passes.
+# Keep generated files aligned with the repository's pre-commit formatters.
 post_hooks:
   - "ruff check . --fix-only"
-  - "ruff format ."
+  - "black --line-length 100 ."
+  - "isort --profile black --line-length 100 --force-sort-within-sections ."

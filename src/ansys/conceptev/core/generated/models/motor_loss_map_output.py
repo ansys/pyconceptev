@@ -34,7 +34,7 @@ class MotorLossMapOutput:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.motor_loss_map_data import MotorLossMapData
+        from ..models.motor_loss_map_data import MotorLossMapData  # noqa: PLC0415
 
         id = self.id
 
@@ -101,7 +101,7 @@ class MotorLossMapOutput:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.motor_loss_map_data import MotorLossMapData
+        from ..models.motor_loss_map_data import MotorLossMapData  # noqa: PLC0415
 
         d = dict(src_dict)
         id = d.pop("id")

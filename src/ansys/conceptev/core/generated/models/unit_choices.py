@@ -42,7 +42,9 @@ class UnitChoices:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.unit_choices_unit_type_to_unit_map import UnitChoicesUnitTypeToUnitMap
+        from ..models.unit_choices_unit_type_to_unit_map import (  # noqa: PLC0415
+            UnitChoicesUnitTypeToUnitMap,
+        )
 
         d = dict(src_dict)
         _unit_type_to_unit_map = d.pop("unit_type_to_unit_map", UNSET)
