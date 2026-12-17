@@ -43,7 +43,7 @@ of EV powertrains.
         :link: contributing
         :link-type: doc
 
-        Learn how to to contribute to the PyConceptEV codebase or documentation.
+        Learn how to contribute to the PyConceptEV codebase or documentation.
 
 
 .. toctree::

@@ -17,3 +17,6 @@ ssl_cert_file
 config
 certifi
 Synopsys
+getting_started
+user_guide
+api_ref
