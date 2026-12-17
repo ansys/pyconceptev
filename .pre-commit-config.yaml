@@ -1,55 +1,54 @@
 repos:
 
 - repo: https://github.com/psf/black
-  rev: 24.4.2  # IF VERSION CHANGES --> MODIFY "blacken-docs" MANUALLY AS WELL!!
+  rev: d90b523343f036139c25bec90a5f3cc13945b33f  # frozen: 26.12.0
   hooks:
   - id: black
     exclude: ^schema/
 
 - repo: https://github.com/adamchainz/blacken-docs
-  rev: 1.16.0
+  rev: 747ea8f09d32450954f378aa0ab083216822c379  # frozen: 1.21.0
   hooks:
   - id: blacken-docs
-    additional_dependencies: [black==24.4.2]
+    additional_dependencies: [black==26.12.0]
 
 - repo: https://github.com/pycqa/isort
-  rev: 5.13.2
+  rev: eb62da318ea543b82340f3d0a52bc0509c7e626e  # frozen: 10.0.0b3
   hooks:
   - id: isort
     exclude: ^schema/
 
 - repo: https://github.com/PyCQA/flake8
-  rev: 7.0.0
+  rev: 960c1d286190804104f7255b97da034446fdaac3  # frozen: 7.5.0
   hooks:
   - id: flake8
     exclude: ^schema/
 
 - repo: https://github.com/codespell-project/codespell
-  rev: v2.2.6
+  rev: 57b21406f092110c18776e39b0bda50d37c945c8  # frozen: v2.4.3
   hooks:
   - id: codespell
     exclude: "^(src/ansys/conceptev/core/generated|schema)"
     args: ["--ignore-words", "doc/styles/config/vocabularies/ANSYS/accept.txt",
-           "--ignore-words-list", "synopsys",
+           "--ignore-words-list", "synopsys,thirdparty",
            "-w",
            "--skip=poetry.lock,doc/styles/config/vocabularies/ANSYS/accept.txt"]
 
-- repo: https://github.com/pycqa/pydocstyle
-  rev: 6.3.0
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.17.7
   hooks:
-  - id: pydocstyle
-    additional_dependencies: [tomli]
+  - id: ruff-check
     exclude: "^(tests|examples|src/ansys/conceptev/core/generated|schema)"
 
 - repo: https://github.com/pre-commit/pre-commit-hooks
-  rev: v4.4.0
+  rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
   hooks:
   - id: check-merge-conflict
   - id: check-yaml
   - id: trailing-whitespace
 
 - repo: https://github.com/ansys/pre-commit-hooks
-  rev: v0.8.0
+  rev: 096d4a2ef2adf0a1613adad22cea9bcb0c4ec21f  # frozen: v0.8.5
   hooks:
     - id: add-license-headers
       args:
@@ -58,11 +57,11 @@ repos:
 
 # Validate the pre-commit.ci configuration
 - repo: https://github.com/pre-commit-ci/pre-commit-ci-config
-  rev: v1.6.1
+  rev: 500543de231a91e6157db630075d70320709b834  # frozen: v1.6.1
   hooks:
   -   id: check-pre-commit-ci-config
 
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.28.2
+  rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
   hooks:
     - id: check-github-workflows

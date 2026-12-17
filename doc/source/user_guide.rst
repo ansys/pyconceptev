@@ -18,7 +18,7 @@ The ``LOCAL_SERVER_MODE`` setting selects ``gui`` (the default) or ``headless``.
 By default, the executable is searched for in
 ``%ProgramFiles%/ANSYS Inc/{RELEASE}/motorcad`` for GUI mode and
 ``%ProgramFiles%/ANSYS Inc/{RELEASE}/motorcad/resources/desktop-api`` for
-headless mode.  Override ``local_server_path``,
+headless mode. Override ``local_server_path``,
 ``local_server_headless_path``, or ``local_server_timeout`` in the settings for
 custom installations.
 
