@@ -21,6 +21,7 @@
 # SOFTWARE.
 
 """Settings specification and reading."""
+
 import os
 from pathlib import Path
 import sys
