@@ -217,10 +217,10 @@ def e2e_concept(session_token, session_account_id, session_hpc_id):
     Yields the v2 concept ``id`` (the path parameter for ``GET /v2/concept/{id}``).
     """
     from ansys.conceptev.core import ocm as _ocm
+    from ansys.conceptev.core.generated.api.concept_v2 import create_concept as _create_concept_v2
     from ansys.conceptev.core.generated.api.concept_v2 import (
         create_concept_part as _create_concept_part,
     )
-    from ansys.conceptev.core.generated.api.concept_v2 import create_concept as _create_concept_v2
     from ansys.conceptev.core.generated.api.concept_v2 import create_file_item as _create_file_item
     from ansys.conceptev.core.generated.models.aero_input import AeroInput
     from ansys.conceptev.core.generated.models.architecture_input import ArchitectureInput
