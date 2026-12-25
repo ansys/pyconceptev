@@ -349,25 +349,6 @@ html5lib = ["html5lib"]
 lxml = ["lxml"]
 
 [[package]]
-name = "bleach"
-version = "6.4.0"
-description = "An easy safelist-based HTML-sanitizing tool."
-optional = false
-python-versions = ">=3.10"
-groups = ["doc"]
-files = [
-    {file = "bleach-6.4.0-py3-none-any.whl", hash = "sha256:4b6b6a54fff2e69a3dde9d21cc6301220bee3c3cb792187d11403fd795031081"},
-    {file = "bleach-6.4.0.tar.gz", hash = "sha256:4202482733d85cedd04e59fcb2f89f4e4c7c385a78d3c3c23c30446843a37452"},
-]
-
-[package.dependencies]
-tinycss2 = {version = ">=1.1.0", optional = true, markers = "extra == \"css\""}
-webencodings = "*"
-
-[package.extras]
-css = ["tinycss2 (>=1.1.0)"]
-
-[[package]]
 name = "build"
 version = "1.6.1"
 description = "A simple, correct Python build frontend"
@@ -1419,7 +1400,7 @@ version = "1.0.9"
 description = "A minimal low-level HTTP client."
 optional = false
 python-versions = ">=3.8"
-groups = ["main", "dev", "doc", "tests"]
+groups = ["main", "dev", "tests"]
 files = [
     {file = "httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"},
     {file = "httpcore-1.0.9.tar.gz", hash = "sha256:6e34463af53fd2ab5d807f399a9b45ea31c3dfa2276f15a2c3f00afff6e176e8"},
@@ -1441,7 +1422,7 @@ version = "2.18.1"
 description = "A minimal low-level HTTP client."
 optional = false
 python-versions = ">=3.11"
-groups = ["dev"]
+groups = ["dev", "doc"]
 markers = "sys_platform != \"emscripten\""
 files = [
     {file = "httpcore2-2.18.1-py3-none-any.whl", hash = "sha256:7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252"},
@@ -1464,7 +1445,7 @@ version = "0.28.1"
 description = "The next generation HTTP client."
 optional = false
 python-versions = ">=3.8"
-groups = ["main", "dev", "doc", "tests"]
+groups = ["main", "dev", "tests"]
 files = [
     {file = "httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"},
     {file = "httpx-0.28.1.tar.gz", hash = "sha256:75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"},
@@ -1489,7 +1470,7 @@ version = "2.18.1"
 description = "The next generation HTTP client."
 optional = false
 python-versions = ">=3.11"
-groups = ["dev"]
+groups = ["dev", "doc"]
 files = [
     {file = "httpx2-2.18.1-py3-none-any.whl", hash = "sha256:72412b3d2491b60287ed0d261b197e3b1b884212a2054925cc486a8f3d878372"},
     {file = "httpx2-2.18.1.tar.gz", hash = "sha256:f88c9d269efd0b6ee4a8e646a58d2729e91deca8573c99b735de5c9623cb58d6"},
@@ -1517,7 +1498,7 @@ version = "1.0"
 description = "httpx2 transports for Emscripten/Pyodide, backed by the JavaScript fetch API."
 optional = false
 python-versions = ">=3.12"
-groups = ["dev"]
+groups = ["dev", "doc"]
 markers = "sys_platform == \"emscripten\" and python_version >= \"3.12\""
 files = [
     {file = "httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32"},
@@ -1561,14 +1542,14 @@ license = ["ukkonen"]
 
 [[package]]
 name = "idna"
-version = "3.21"
+version = "3.22"
 description = "Internationalized Domain Names in Applications (IDNA)"
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "build", "dev", "doc", "tests"]
 files = [
-    {file = "idna-3.21-py3-none-any.whl", hash = "sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"},
-    {file = "idna-3.21.tar.gz", hash = "sha256:13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"},
+    {file = "idna-3.22-py3-none-any.whl", hash = "sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"},
+    {file = "idna-3.22.tar.gz", hash = "sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"},
 ]
 
 [package.extras]
@@ -1980,14 +1961,14 @@ referencing = ">=0.31.0"
 
 [[package]]
 name = "jupyter-builder"
-version = "1.2.2"
+version = "1.4.0"
 description = "JupyterLab build tools"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["doc"]
 files = [
-    {file = "jupyter_builder-1.2.2-py3-none-any.whl", hash = "sha256:6ebcd4c49daf5df6a18068a74a48010406700ed90a76c189fac43eaf85c60c63"},
-    {file = "jupyter_builder-1.2.2.tar.gz", hash = "sha256:b6cea88f58e44b2c5eba96f28d2e0d16fd453d3ca6dc9c4492ff8a1f2e97f601"},
+    {file = "jupyter_builder-1.4.0-py3-none-any.whl", hash = "sha256:ccf76aec76d30e3d70c959364a5827efeb027997caa24056f9746cae05d22d8a"},
+    {file = "jupyter_builder-1.4.0.tar.gz", hash = "sha256:55ca9b5fe7710065a43c8efa144ef648370319765810fe365355ec878c94b4ef"},
 ]
 
 [package.dependencies]
@@ -1995,8 +1976,8 @@ jupyter-core = "*"
 traitlets = "*"
 
 [package.extras]
-dev = ["build", "hatch", "mypy", "pre-commit", "ruff (==0.16.0)"]
-test = ["copier (>=9.3,<10)", "coverage[toml] (>=7.10.6)", "deptry", "jinja2-time", "pytest (>=7.0)", "pytest-check-links (>=0.7)", "pytest-cov (>=7)"]
+dev = ["build", "hatch", "mypy", "pre-commit", "ruff (==0.17.6)"]
+test = ["copier (>=9.3,<10)", "coverage[toml] (>=7.10.6)", "deptry", "jinja2-time", "jsonschema", "pytest (>=7.3)", "pytest-check-links (>=0.7)", "pytest-cov (>=7)"]
 
 [[package]]
 name = "jupyter-client"
@@ -2144,35 +2125,35 @@ test = ["jupyter-server (>=2.0.0)", "pytest (>=7.0)", "pytest-jupyter[server] (>
 
 [[package]]
 name = "jupyterlab"
-version = "4.6.7"
+version = "4.7.0"
 description = "JupyterLab computational environment"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["doc"]
 files = [
-    {file = "jupyterlab-4.6.7-py3-none-any.whl", hash = "sha256:82e0cf5e5b6e84783712a72248439089f8405f3d78ccae02f3a4e38d63584af3"},
-    {file = "jupyterlab-4.6.7.tar.gz", hash = "sha256:59fb3e05fbb1b3ec17f0c87c7bc6123777074b9d1447b60fa094ec67e0e0072f"},
+    {file = "jupyterlab-4.7.0-py3-none-any.whl", hash = "sha256:90370f33a822029fb5729f40a392883088b416cad3ad4611f44893b87cd20f39"},
+    {file = "jupyterlab-4.7.0.tar.gz", hash = "sha256:e8b3b8fc9a95bfaaf8e25fea0d4bd5eb7735a62eab3cc13d54e04ff985486baf"},
 ]
 
 [package.dependencies]
-async-lru = ">=1.0.0"
-httpx = ">=0.25.0,<1"
+async-lru = ">=2.0.0"
+httpx2 = ">=2,<3"
 ipykernel = ">=6.5.0,!=6.30.0"
 jinja2 = ">=3.0.3"
-jupyter-builder = ">=1.0.2"
+jupyter-builder = ">=1.4.0"
 jupyter-core = "*"
 jupyter-lsp = ">=2.0.0"
 jupyter-server = ">=2.19.0,<3"
-jupyterlab-server = ">=2.28.0,<3"
+jupyterlab-server = ">=2.29.0,<3"
 notebook-shim = ">=0.2"
-packaging = ">=23.2"
+packaging = ">=24.2"
 tornado = ">=6.2.0"
 traitlets = "*"
-typing-extensions = {version = ">=4.4.0", markers = "python_version < \"3.12\""}
+typing-extensions = {version = ">=4.6.1", markers = "python_version < \"3.12\""}
 
 [package.extras]
-dev = ["build", "bump2version", "coverage", "hatch", "pre-commit", "pytest-cov", "ruff (==0.15.15)", "shellcheck-py"]
-docs-screenshots = ["altair (==6.0.0)", "ipykernel (<7.0)", "ipython (==8.16.1)", "ipywidgets (==8.1.5)", "jupyterlab-geojson (==3.4.0)", "jupyterlab-language-pack-zh-cn (==4.3.post1)", "matplotlib (==3.10.0)", "nbconvert (>=7.0.0)", "pandas (==2.2.3)", "scipy (==1.15.1)"]
+dev = ["build", "bump-my-version (>=1,<2)", "coverage", "hatch", "mypy (==2.4.1)", "pre-commit", "pytest-cov", "ruff (==0.17.4)", "shellcheck-py"]
+docs-screenshots = ["altair (==6.3.0)", "ipython (==9.16.1)", "ipywidgets (==8.1.9)", "jupyterlab-geojson (==3.4.0)", "jupyterlab-language-pack-zh-cn (==4.5.post3)", "matplotlib (==3.11.2)", "nbconvert (>=7.0.0)", "pandas (==3.1.1)", "scipy (==1.17.1)"]
 test = ["coverage", "pytest (>=7.0)", "pytest-check-links (>=0.7)", "pytest-console-scripts", "pytest-cov", "pytest-jupyter (>=0.5.3)", "pytest-timeout", "pytest-tornasync", "pytest-xdist", "requests", "requests-cache", "virtualenv"]
 upgrade-extension = ["copier (>=9,<10)", "jinja2-time (<0.3)", "pydantic (<3.0)", "pyyaml-include (<3.0)", "tomli-w (<2.0)"]
 
@@ -2190,14 +2171,14 @@ files = [
 
 [[package]]
 name = "jupyterlab-server"
-version = "2.28.0"
+version = "2.29.0"
 description = "A set of server components for JupyterLab and JupyterLab like applications."
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["doc"]
 files = [
-    {file = "jupyterlab_server-2.28.0-py3-none-any.whl", hash = "sha256:e4355b148fdcf34d312bbbc80f22467d6d20460e8b8736bf235577dd18506968"},
-    {file = "jupyterlab_server-2.28.0.tar.gz", hash = "sha256:35baa81898b15f93573e2deca50d11ac0ae407ebb688299d3a5213265033712c"},
+    {file = "jupyterlab_server-2.29.0-py3-none-any.whl", hash = "sha256:d2d164e8bc14340afc1dfcc6bddfb31165800af41d94cbf6cae29d1ad96eb993"},
+    {file = "jupyterlab_server-2.29.0.tar.gz", hash = "sha256:6253ab24fda184633dfbf12239a742e24a1f795eadf221f97032e1db0ce19b77"},
 ]
 
 [package.dependencies]
@@ -2211,8 +2192,8 @@ requests = ">=2.31"
 
 [package.extras]
 docs = ["autodoc-traits", "jinja2 (<3.2.0)", "mistune (<4)", "myst-parser", "pydata-sphinx-theme", "sphinx", "sphinx-copybutton", "sphinxcontrib-openapi (>0.8)"]
-openapi = ["openapi-core (>=0.18.0,<0.19.0)", "ruamel-yaml"]
-test = ["hatch", "ipykernel", "openapi-core (>=0.18.0,<0.19.0)", "openapi-spec-validator (>=0.6.0,<0.8.0)", "pytest (>=7.0,<8)", "pytest-console-scripts", "pytest-cov", "pytest-jupyter[server] (>=0.6.2)", "pytest-timeout", "requests-mock", "ruamel-yaml", "sphinxcontrib-spelling", "strict-rfc3339", "werkzeug"]
+openapi = ["openapi-core (>=0.19,<0.24)", "ruamel-yaml"]
+test = ["hatch", "ipykernel", "openapi-core (>=0.19,<0.24)", "openapi-spec-validator (>=0.7.1,<0.9.0)", "pytest (>=7.0,<8)", "pytest-console-scripts", "pytest-cov", "pytest-jupyter[server] (>=0.6.2)", "pytest-timeout", "requests-mock", "ruamel-yaml", "sphinxcontrib-spelling", "strict-rfc3339", "werkzeug"]
 
 [[package]]
 name = "jupyterlab-widgets"
@@ -2804,19 +2785,18 @@ test = ["flaky", "ipykernel (>=6.19.3)", "ipython", "ipywidgets", "nbconvert (>=
 
 [[package]]
 name = "nbconvert"
-version = "7.17.2"
+version = "7.18.0"
 description = "Convert Jupyter Notebooks (.ipynb files) to other formats."
 optional = false
-python-versions = ">=3.9"
+python-versions = ">=3.11"
 groups = ["doc"]
 files = [
-    {file = "nbconvert-7.17.2-py3-none-any.whl", hash = "sha256:6a143c11c00bf831604da4b1be4347d36ea52367057eb920135d69bc2862fed2"},
-    {file = "nbconvert-7.17.2.tar.gz", hash = "sha256:344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8"},
+    {file = "nbconvert-7.18.0-py3-none-any.whl", hash = "sha256:c4162cfa558ac93d9db35accbb5cf0519ec535e68815330a0953223fea8ed46d"},
+    {file = "nbconvert-7.18.0.tar.gz", hash = "sha256:f747dcacabe96a73c5ed119517bb393f66bc505574c8cd10d7bbe03db1a0cf4e"},
 ]
 
 [package.dependencies]
 beautifulsoup4 = "*"
-bleach = {version = "!=5.0.0", extras = ["css"]}
 defusedxml = "*"
 jinja2 = ">=3.0"
 jupyter-core = ">=4.7"
@@ -2829,6 +2809,7 @@ packaging = "*"
 pandocfilters = ">=1.4.1"
 pygments = ">=2.4.1"
 traitlets = ">=5.1"
+turbohtml = ">=1.16.1"
 
 [package.extras]
 all = ["flaky", "intersphinx-registry", "ipykernel", "ipython", "ipywidgets (>=7.5)", "myst-parser", "nbsphinx (>=0.2.12)", "playwright", "pydata-sphinx-theme", "pyqtwebengine (>=5.15)", "pytest (>=7)", "sphinx (>=5.0.2)", "sphinxcontrib-spelling", "tornado (>=6.1)"]
@@ -2837,6 +2818,7 @@ qtpdf = ["pyqtwebengine (>=5.15)"]
 qtpng = ["pyqtwebengine (>=5.15)"]
 serve = ["tornado (>=6.1)"]
 test = ["flaky", "ipykernel", "ipywidgets (>=7.5)", "pytest (>=7)"]
+webhtml = ["playwright"]
 webpdf = ["playwright"]
 
 [[package]]
@@ -3489,14 +3471,14 @@ xmp = ["defusedxml"]
 
 [[package]]
 name = "pip"
-version = "26.3"
+version = "26.3.1"
 description = "The PyPA recommended tool for installing Python packages."
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "pip-26.3-py3-none-any.whl", hash = "sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"},
-    {file = "pip-26.3.tar.gz", hash = "sha256:6c36ae7da8695be67e3cd9f7d87919667ced53f57ce2ede75d89b5912ed2bc4c"},
+    {file = "pip-26.3.1-py3-none-any.whl", hash = "sha256:5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"},
+    {file = "pip-26.3.1.tar.gz", hash = "sha256:ee241985dd691cdaad474d27452e5014a546fb24b174c8b6419f8b77792c6a79"},
 ]
 
 [[package]]
@@ -4102,18 +4084,18 @@ diagrams = ["jinja2", "railroad-diagrams"]
 
 [[package]]
 name = "pyproject-api"
-version = "1.11.0"
+version = "1.14.2"
 description = "API to interact with the python pyproject.toml based projects"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "pyproject_api-1.11.0-py3-none-any.whl", hash = "sha256:860060c8832dce983b5eec6f41c4c43eb3ec06ff7332387a63acdf5ca27b68d8"},
-    {file = "pyproject_api-1.11.0.tar.gz", hash = "sha256:b8807d85a293e6c9f133e6575946fed45f1d42b22d58c780b33aa2421a799549"},
+    {file = "pyproject_api-1.14.2-py3-none-any.whl", hash = "sha256:f7d49ed7cf3ad66c11e1ad329ffedcdbbb19e602d85add8f8b87b231d8df70c2"},
+    {file = "pyproject_api-1.14.2.tar.gz", hash = "sha256:ca518ea59b8640691cda7dbb5ece3f3006c784a468640fc1bfa8cb18c8d9f9b3"},
 ]
 
 [package.dependencies]
-packaging = ">=25"
+packaging = ">=26.3"
 
 [[package]]
 name = "pyproject-hooks"
@@ -5666,25 +5648,6 @@ test = ["pre-commit", "pytest (>=7.0)", "pytest-timeout"]
 typing = ["mypy (>=1.6,<2.0)", "traitlets (>=5.11.1)"]
 
 [[package]]
-name = "tinycss2"
-version = "1.5.1"
-description = "A tiny CSS parser"
-optional = false
-python-versions = ">=3.10"
-groups = ["doc"]
-files = [
-    {file = "tinycss2-1.5.1-py3-none-any.whl", hash = "sha256:3415ba0f5839c062696996998176c4a3751d18b7edaaeeb658c9ce21ec150661"},
-    {file = "tinycss2-1.5.1.tar.gz", hash = "sha256:d339d2b616ba90ccce58da8495a78f46e55d4d25f9fd71dfd526f07e7d53f957"},
-]
-
-[package.dependencies]
-webencodings = ">=0.4"
-
-[package.extras]
-doc = ["furo", "sphinx"]
-test = ["pytest", "ruff"]
-
-[[package]]
 name = "tomli-w"
 version = "1.2.0"
 description = "A lil' TOML writer"
@@ -5763,14 +5726,14 @@ files = [
 
 [[package]]
 name = "tox"
-version = "4.67.21"
+version = "4.69.1"
 description = "tox is a generic virtualenv management and test command line tool"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "tox-4.67.21-py3-none-any.whl", hash = "sha256:23d38d6fdf3e63101e990d7ab96ce7dfe2b553bd49a9f1d842c06f0e96f5ca81"},
-    {file = "tox-4.67.21.tar.gz", hash = "sha256:4ba07e0fba341e3b16740fd227282bbb7098b856eafab6ee2d20140cff4d77c0"},
+    {file = "tox-4.69.1-py3-none-any.whl", hash = "sha256:0aa9cbc5418ec19d7e72fdfb17e0c3d752097c5c15d8cf7841b96733db9fb023"},
+    {file = "tox-4.69.1.tar.gz", hash = "sha256:06915b403ff4823a4e882f4e6d90cf1234215ad9d4a64439ee116a34785dfe8d"},
 ]
 
 [package.dependencies]
@@ -5780,7 +5743,7 @@ filelock = ">=3.25"
 packaging = ">=26"
 platformdirs = ">=4.9.4"
 pluggy = ">=1.6"
-pyproject-api = ">=1.10"
+pyproject-api = ">=1.12"
 python-discovery = ">=1.9"
 tomli-w = ">=1.2"
 typing-extensions = {version = ">=4.15", markers = "python_version < \"3.13\""}
@@ -5833,10 +5796,72 @@ version = "0.10.5"
 description = "Verify certificates using native system trust stores"
 optional = false
 python-versions = ">=3.10"
-groups = ["main", "dev"]
+groups = ["main", "dev", "doc"]
 files = [
     {file = "truststore-0.10.5-py3-none-any.whl", hash = "sha256:9aaaedaefaf06d8b206278cf8b5012bc897f485a874503501e12d776df78951c"},
     {file = "truststore-0.10.5.tar.gz", hash = "sha256:30d36967ccaded5cbb38d602c433f53600036c79d502f4533a49b60a03bbefcd"},
+]
+markers = {doc = "sys_platform != \"emscripten\""}
+
+[[package]]
+name = "turbohtml"
+version = "1.18.1"
+description = "A fast, fully typed HTML toolkit for Python, powered by a C-accelerated core."
+optional = false
+python-versions = ">=3.11"
+groups = ["doc"]
+files = [
+    {file = "turbohtml-1.18.1-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:e33cdaa4b96b18cd7b1c53dfccac7cf88ec57bd4cbd1c45eb89e220160a79a8c"},
+    {file = "turbohtml-1.18.1-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:f0625e327ad52ef7374d6707dbe0ebf7e11a269bad9d6edc009956feb957dc79"},
+    {file = "turbohtml-1.18.1-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:6362a628d640fe934a66315568f1e249accb2b91a986280eaac87cfd0b3efe1d"},
+    {file = "turbohtml-1.18.1-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:af174c7288b2a2cbd2c756139370705224edd937ee1468fafd8a6d528cae491f"},
+    {file = "turbohtml-1.18.1-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:9700151e7a1754b522225e05edcc14ecfab69c86508c68297bd673decc93d719"},
+    {file = "turbohtml-1.18.1-cp311-cp311-win_amd64.whl", hash = "sha256:f012a5585bcfcf9507bad2c16506163f98f9a5037d6905832bd1f07d458454fd"},
+    {file = "turbohtml-1.18.1-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f7f8a0269c7bfdb851b2258fb152b1b8b23d06b4626c018e0e6c2d3d95eabbdf"},
+    {file = "turbohtml-1.18.1-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:19621799183ba84b001b678c7bb9d99c1a2839951fcda33ecd212c055471a5e1"},
+    {file = "turbohtml-1.18.1-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3c292eb954cfb8bf2ff2347eb705ab46757a414e9094d0fae3c8a8792e0fb043"},
+    {file = "turbohtml-1.18.1-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:001660e49738a208bea6e9bfd92bea5f26e52ca86dd5ab6e6fab36241a063ac1"},
+    {file = "turbohtml-1.18.1-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:b6a1f0716e7ceddddec8edd6f096bbe29af4cae31cdf8ea5f3e477a453e2c24a"},
+    {file = "turbohtml-1.18.1-cp312-cp312-win_amd64.whl", hash = "sha256:ced89023e0cdd47c258d8e1f9b44b8bc22c19492112d874b10bcd2b022bfdf07"},
+    {file = "turbohtml-1.18.1-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:d4cc47e57ffc7678f04debdb31004cfaba95db60ef3f01331af681ecc89f7958"},
+    {file = "turbohtml-1.18.1-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:6e202fe0e9852c82afbbc1fd59e681d0c317a85c9095e08591693b917f3f9dc3"},
+    {file = "turbohtml-1.18.1-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:0b994819ff14dfa99bf19c574e3304b470de19e6ef3ab0d3857f39e7b0bc0599"},
+    {file = "turbohtml-1.18.1-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:b2fdb1e02343364b9138e47b87a56b45929fa64c998203a68cb08c5f1b3c6df4"},
+    {file = "turbohtml-1.18.1-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:ca1c42ef160996f06cccbcee3e1473d32e689b8bdf4cec8aaf52de17e75802e0"},
+    {file = "turbohtml-1.18.1-cp313-cp313-win_amd64.whl", hash = "sha256:84fd9553cf269306f60b6afc63d539c22b0ac40ded307e2b311d6945f4fc4d2a"},
+    {file = "turbohtml-1.18.1-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:0dde2582234cc994624bc507ce22254e04bd1ef7a11b1dbaf864d069004ac653"},
+    {file = "turbohtml-1.18.1-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:cd5f568edae21f914a7e2ad302ea710081a1e4aaaeddac6c8a0f63aa58f1d4a7"},
+    {file = "turbohtml-1.18.1-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:3ac604a8e0093432de736a5445663bd1d1b9be840b6e9076d6d5d28008227170"},
+    {file = "turbohtml-1.18.1-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:de256df3d866f44fe2516526a06a2b9e89c445bb85390d6823f1d013eaeee948"},
+    {file = "turbohtml-1.18.1-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:4c1f6adeb05e47835a062e077fcdf38d0c0526c1a91aaba0050a7afbb2e6f847"},
+    {file = "turbohtml-1.18.1-cp314-cp314-win_amd64.whl", hash = "sha256:0c1ce99139c15f6f50512a2aebce003da4e68466bc31225939f95fb201008563"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:19d3da35674ad0aa9e73c1548394c54d6af6b623fd5854c3926a203949b31797"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:f0fcb646410d0dfdb1df4176e1e1e632e9ca7de2c058e8d7d46befabec21c81c"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:557acdfcec6d48aedcd7b8b944af4d8bead67fc2c2fc7229b300f581e28b6916"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:bfbb3dff627f8df0926177b4093213cf5c9ee72efbf5b555d5709cd42b6a213e"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:c0c043fe152c3c39834562936006fdd6d9e609c40629f0b092d960e3852ac5b8"},
+    {file = "turbohtml-1.18.1-cp314-cp314t-win_amd64.whl", hash = "sha256:0d6e3152e2209997b3229d1382a0d7adce05e26e3269a6faa92dc6b2594fd180"},
+    {file = "turbohtml-1.18.1-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:2b1046f05ed560ded567473e749b7f4d35c61a3aa939138258301e5ef14d4b28"},
+    {file = "turbohtml-1.18.1-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:154b05c68673dbe5282f3bea46f8129ebc429a002203870c7861d931aa65b3ac"},
+    {file = "turbohtml-1.18.1-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:c69c09cf77a33098929eccf8ceb72051603824a11e6829f8c9d8916f1e42b9a5"},
+    {file = "turbohtml-1.18.1-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:7de4bb9ee9e5b63a762382904d11627a8112ec8167298b28571558c3dc38933d"},
+    {file = "turbohtml-1.18.1-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:6d3e4be4402d2f9b28d13b98299f4d5a6a09e10767f41cb092b935621f00026e"},
+    {file = "turbohtml-1.18.1-cp315-cp315-win_amd64.whl", hash = "sha256:6f5200f848c93e99cc390b5e319de837f96508299dad253904f32f3a540a3139"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-macosx_11_0_arm64.whl", hash = "sha256:30694c7864aa61337e65c1803adffac51b2e14abbb85fa4cfd03e3d8ef95eba1"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:f738e18d0d3ddd78817de285ccbeddf5c2e349919b10483fdb0e7c4b3e60ac7e"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:fb7fe65dfe29ccc32fa0d83112ea03a384a736555307e91a0eb1f3ba94426338"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-musllinux_1_2_aarch64.whl", hash = "sha256:725653f1aa98fdef5d901d5bd328fd21cab587b1bd84f904353ad338d6e793d4"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-musllinux_1_2_x86_64.whl", hash = "sha256:484a82c88f8f23e7ab6f818cc260c43a0f21f50109fdb3264bc37435cc4d27c6"},
+    {file = "turbohtml-1.18.1-cp315-cp315t-win_amd64.whl", hash = "sha256:d295f7846da76f2c6e3d302ba69395737523a1ca885eeb24442454ead68a7007"},
+    {file = "turbohtml-1.18.1-pp311-pypy311_pp80-macosx_11_0_arm64.whl", hash = "sha256:5cacbad08ff4e166fd63ef4302a53a72ed332a399b0ca48de4261520c36c32e3"},
+    {file = "turbohtml-1.18.1-pp311-pypy311_pp80-manylinux_2_28_aarch64.whl", hash = "sha256:2778ffc3940e7dbe4629788224634c22b1908c3ce5397c942ca1d72e4631a1fd"},
+    {file = "turbohtml-1.18.1-pp311-pypy311_pp80-manylinux_2_28_x86_64.whl", hash = "sha256:ebe48c61f8da6be5d6899af20d57a9965269f6d9a1da416015f27774153b64b9"},
+    {file = "turbohtml-1.18.1-pp311-pypy311_pp80-win_amd64.whl", hash = "sha256:c9e413ebc363a106bc3a0b671bf0ba3506cad97eb1ae801d010494777d67bde2"},
+    {file = "turbohtml-1.18.1-pp312-pypy312_pp81-macosx_11_0_arm64.whl", hash = "sha256:4bbf2d8d360005cacb22f56e969afe5d00da14c78f1aa502c89f5b6d5a190539"},
+    {file = "turbohtml-1.18.1-pp312-pypy312_pp81-manylinux_2_28_aarch64.whl", hash = "sha256:ee248eac5b3f91297bc4ed0c8ac17d98a6aff68a965b5d116cb7b2581e327bab"},
+    {file = "turbohtml-1.18.1-pp312-pypy312_pp81-manylinux_2_28_x86_64.whl", hash = "sha256:f7930063c4ff6910437a6a783fa306114f9834a73d6f45470682554933ec19a1"},
+    {file = "turbohtml-1.18.1-pp312-pypy312_pp81-win_amd64.whl", hash = "sha256:8ca7be7d123a44181db983ece161251fa760f3ec5b84a7314a6929cba71e86f5"},
+    {file = "turbohtml-1.18.1.tar.gz", hash = "sha256:f6ad278b66f5bc41ac04cb7b2fa32b08d218febdaf2d79a6e53f2c9312ba346e"},
 ]
 
 [[package]]
@@ -5940,18 +5965,18 @@ dev = ["flake8", "flake8-annotations", "flake8-bandit", "flake8-bugbear", "flake
 
 [[package]]
 name = "urllib3"
-version = "2.8.0"
+version = "2.8.1"
 description = "HTTP library with thread-safe connection pooling, file post, and more."
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "build", "dev", "doc"]
 files = [
-    {file = "urllib3-2.8.0-py3-none-any.whl", hash = "sha256:0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"},
-    {file = "urllib3-2.8.0.tar.gz", hash = "sha256:63bf2ead4c879426ebf22ef2a781eeb4aa3b4ae798a0435506f8687fd5bb9b63"},
+    {file = "urllib3-2.8.1-py3-none-any.whl", hash = "sha256:12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"},
+    {file = "urllib3-2.8.1.tar.gz", hash = "sha256:e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"},
 ]
 
 [package.extras]
-brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.0.0) ; platform_python_implementation != \"CPython\""]
+brotli = ["brotli (>=1.2.0) ; platform_python_implementation == \"CPython\"", "brotlicffi (>=1.2.1.0) ; platform_python_implementation != \"CPython\""]
 h2 = ["h2 (>=4,<5)"]
 socks = ["pysocks (>=1.5.6,!=1.5.7,<2.0)"]
 zstd = ["backports-zstd (>=1.0.0) ; python_version < \"3.14\""]
@@ -6062,22 +6087,6 @@ files = [
     {file = "webcolors-25.10.0-py3-none-any.whl", hash = "sha256:032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d"},
     {file = "webcolors-25.10.0.tar.gz", hash = "sha256:62abae86504f66d0f6364c2a8520de4a0c47b80c03fc3a5f1815fedbef7c19bf"},
 ]
-
-[[package]]
-name = "webencodings"
-version = "0.6.1"
-description = "Character encoding aliases for legacy web content"
-optional = false
-python-versions = ">=3.10"
-groups = ["doc"]
-files = [
-    {file = "webencodings-0.6.1-py3-none-any.whl", hash = "sha256:7fab6269c8bf237c657876b52058ccb182e861518d1c695c1a9aaa8c1c105d5b"},
-    {file = "webencodings-0.6.1.tar.gz", hash = "sha256:565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910"},
-]
-
-[package.extras]
-doc = ["furo", "sphinx"]
-test = ["pytest", "ruff"]
 
 [[package]]
 name = "websocket-client"
