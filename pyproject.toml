@@ -120,7 +120,7 @@ twine = ">=5,<8"
 optional = true
 
 [tool.poetry.group.linux-encryption.dependencies]
-pygobject = {version = "<3.58.2", platform = "linux"}
+pygobject = {version = "<3.58.3", platform = "linux"}
 
 [tool.pytest.ini_options]
 markers = [
